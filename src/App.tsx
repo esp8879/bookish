@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { applyUpdate, updateReady } from './sw';
 import { StoreProvider } from './data/store';
 import { createLibrary, DEMO_PATH, openLibrary, resolveLid } from './library';
-import { UIProvider, useUI } from './ui';
+import { TAB_NAMES, UIProvider, useUI, type Tab } from './ui';
 import { Home } from './screens/Home';
 import { Stats } from './screens/Stats';
 import { Queue } from './screens/Queue';
@@ -12,7 +12,7 @@ import { AddBook } from './components/AddBook';
 import { FinishFlow } from './components/FinishFlow';
 import { Wordmark } from './components/common';
 
-/** Paper band at the bottom of the drawer screens; its fade turns on only while content is scrolled under it. */
+/** Paper band under the island on the drawer screens; its fade turns on only while content is scrolled under it. */
 function BottomBand({ tab }: { tab: string }) {
   const [covering, setCovering] = useState(false);
   useEffect(() => {
@@ -25,6 +25,27 @@ function BottomBand({ tab }: { tab: string }) {
     return () => { ro.disconnect(); window.removeEventListener('scroll', check); window.removeEventListener('resize', check); };
   }, [tab]);
   return <div className={`bottom-band${covering ? ' covering' : ''}`} aria-hidden><div /></div>;
+}
+
+const ISLAND: Tab[] = ['now', 'queue', 'stats', 'settings'];
+
+/**
+ * The island: every screen one tap from every other, floating at the bottom where the thumb already is.
+ * Tapping the screen you're on goes back to its top, or closes the book page open over it.
+ */
+function Island() {
+  const { tab, setTab, bookId, openBook } = useUI();
+  const go = (t: Tab) => {
+    if (t !== tab) return setTab(t);
+    if (bookId) return openBook(null);
+    const home = document.querySelector<HTMLElement>('.screen.home');
+    (home ?? window).scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  return (
+    <nav className="island" aria-label="Screens">
+      {ISLAND.map((t) => <button key={t} className={t === tab ? 'on' : ''} aria-current={t === tab ? 'page' : undefined} onClick={() => go(t)}>{TAB_NAMES[t]}</button>)}
+    </nav>
+  );
 }
 
 function UpdatePrompt() {
@@ -51,9 +72,10 @@ function Shell() {
       {tab === 'queue' && <Queue />}
       {tab === 'stats' && <Stats />}
       {tab === 'settings' && <Settings />}
-      {/* Drawer screens end in a paper band, the height of the main screen's bottom row, that content scrolls behind. */}
+      {/* Drawer screens end in a paper band under the island, that content scrolls behind. */}
       {tab !== 'now' && <BottomBand tab={tab} />}
       {bookId && <BookPage key={bookId} id={bookId} />}
+      <Island />
       {adding && <AddBook />}
       {finishing && <FinishFlow {...finishing} />}
       <UpdatePrompt />

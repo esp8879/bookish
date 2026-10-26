@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 
 export type Tab = 'now' | 'queue' | 'stats' | 'settings';
 /** Names used for back buttons, so "‹ Queue" says where it goes. */
@@ -51,7 +51,17 @@ export function UIProvider({ children }: { children: ReactNode }) {
   }, []);
   useEffect(() => () => { if (timer.current) window.clearTimeout(timer.current); }, []);
 
-  const setTab = useCallback((t: Tab) => { setTabState(t); setBookId(null); window.scrollTo(0, 0); }, []);
+  // Each screen keeps its place: leaving one remembers how far it was scrolled, coming back restores it.
+  const tabRef = useRef<Tab>('now');
+  const scrolls = useRef<Partial<Record<Tab, number>>>({});
+  const setTab = useCallback((t: Tab) => {
+    setBookId(null);
+    if (t === tabRef.current) return;
+    scrolls.current[tabRef.current] = window.scrollY;
+    tabRef.current = t;
+    setTabState(t);
+  }, []);
+  useLayoutEffect(() => { window.scrollTo(0, scrolls.current[tab] ?? 0); }, [tab]);
   const openBook = useCallback((id: string | null, opts?: { edit?: boolean }) => { setEditOnOpen(!!opts?.edit); setBookId(id); }, []);
 
   return (

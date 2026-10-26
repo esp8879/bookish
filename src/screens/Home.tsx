@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useStore } from '../data/store';
-import { useUI, type Tab } from '../ui';
+import { useUI } from '../ui';
 import { queue, readingNow, UP_NEXT, yearStats } from '../lib/books';
 import { fmtShortDay, today } from '../lib/dates';
 import { startNewLibrary } from '../library';
@@ -8,8 +8,6 @@ import { Label, Wordmark } from '../components/common';
 import { QueueList } from '../components/QueueList';
 import { ReadingRow } from '../components/ReadingRow';
 import { SyncMark } from '../components/SyncMark';
-
-const DRAWERS: { id: Exclude<Tab, 'now'>; label: string }[] = [{ id: 'queue', label: 'Queue' }, { id: 'stats', label: 'Stats' }, { id: 'settings', label: 'Settings' }];
 
 export function Home() {
   const { books, loaded, demo } = useStore();
@@ -69,11 +67,8 @@ export function Home() {
         </section>
       )}
 
-      {/* The main screen is home; the rest are drawers opened from this quiet row and closed with "‹ Home".
-          Pinned to the bottom on a phone; on a wide screen it follows the content. */}
-      <nav className="drawers" aria-label="More">
-        {DRAWERS.map((d) => <button key={d.id} onClick={() => setTab(d.id)}>{d.label}</button>)}
-      </nav>
+      {/* Keeps the island's place at the bottom, so the screen's content never runs under it. */}
+      <div className="island-space" aria-hidden />
     </main>
   );
 }

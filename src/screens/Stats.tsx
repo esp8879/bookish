@@ -70,7 +70,6 @@ function SearchResults({ items, q }: { items: HistoryItem[]; q: string }) {
 /** Everything finished or set aside: a year at a time, with that year's numbers on top. */
 export function Stats() {
   const { books } = useStore();
-  const { setTab } = useUI();
   const ys = useMemo(() => years(books), [books]);
   const [year, setYear] = useState(ys[0]);
   const [q, setQ] = useState('');
@@ -83,7 +82,7 @@ export function Stats() {
 
   return (
     <main className="screen drawer">
-      <ScreenHeader back={{ label: 'Home', onClick: () => setTab('now') }} action={searching
+      <ScreenHeader action={searching
         ? <button className="nav-btn" onClick={() => { setSearching(false); setQ(''); }}>Done</button>
         : all.length > 0 && <button className="icon-btn" aria-label="Search every year" onClick={() => setSearching(true)}><SearchIcon /></button>}>
         {searching ? (

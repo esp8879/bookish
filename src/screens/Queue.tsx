@@ -8,7 +8,7 @@ import { PlusIcon, ScreenHeader } from '../components/common';
 /** Every book you want to read, in order. The top five are Up Next on the main screen. */
 export function Queue() {
   const { books, enqueue, dequeue } = useStore();
-  const { setAdding, setTab, openBook, toast } = useUI();
+  const { setAdding, openBook, toast } = useUI();
   const [showDnf, setShowDnf] = useState(false);
   // Set-aside books that aren't queued: candidates to try again.
   const dnf = useMemo(() => books.filter((b) => b.rank == null && !currentRead(b) && lastRead(b)?.status === 'dnf')
@@ -23,7 +23,7 @@ export function Queue() {
 
   return (
     <main className="screen drawer">
-      <ScreenHeader back={{ label: 'Home', onClick: () => setTab('now') }} action={<button className="nav-btn primary" onClick={() => setAdding(true)}><PlusIcon />Add book</button>}>
+      <ScreenHeader action={<button className="nav-btn primary" onClick={() => setAdding(true)}><PlusIcon />Add book</button>}>
         <h1 className="wordmark">Queue</h1>
         {list.length > 0 && <span className="screen-sub">{list.length} {list.length === 1 ? 'book' : 'books'}</span>}
       </ScreenHeader>

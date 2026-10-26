@@ -59,11 +59,11 @@ export function Sheet({ title, onClose, children, action, closeButton = true, le
 }
 
 /**
- * The top of every screen but the main one: a nav row with back on the left (named for where it goes)
- * and the screen's one action on the right, then the title row. The nav row is fixed in place (a spacer keeps its
- * spot in the flow), with a soft fade beneath it once content is passing under.
+ * The top of every screen but the main one: a fixed nav row (a spacer keeps its spot in the flow) with the screen's
+ * one action on the right and a soft fade beneath it once content is passing under. On the screens the island opens,
+ * the title sits in that row; the book page, a step deeper, has back on the left (named for where it goes) and its title below.
  */
-export function ScreenHeader({ back, action, children }: { back: { label: string; onClick: () => void }; action?: ReactNode; children: ReactNode }) {
+export function ScreenHeader({ back, action, children }: { back?: { label: string; onClick: () => void }; action?: ReactNode; children: ReactNode }) {
   const nav = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -79,13 +79,15 @@ export function ScreenHeader({ back, action, children }: { back: { label: string
     <header className="screen-head">
       <div className="screen-nav-space" aria-hidden />
       <div ref={nav} className={`screen-nav${scrolled ? ' scrolled' : ''}`}>
-        <button className="nav-back" onClick={back.onClick}>
-          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden><path d="M8.5 3L4.5 7l4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          {back.label}
-        </button>
+        {back ? (
+          <button className="nav-back" onClick={back.onClick}>
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden><path d="M8.5 3L4.5 7l4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            {back.label}
+          </button>
+        ) : <div className="screen-nav-title">{children}</div>}
         {action}
       </div>
-      <div className="screen-title">{children}</div>
+      {back && <div className="screen-title">{children}</div>}
     </header>
   );
 }

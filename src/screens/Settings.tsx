@@ -16,7 +16,7 @@ const ACCEPT: Record<ImportKind, string> = {
 
 export function Settings() {
   const store = useStore();
-  const { toast, setTab } = useUI();
+  const { toast } = useUI();
   const [importing, setImporting] = useState<ImportState | null>(null);
   /** Which import is reading its file, or that the library is being deleted: shown on the button itself. */
   const [busy, setBusy] = useState<ImportKind | 'delete' | null>(null);
@@ -52,7 +52,7 @@ export function Settings() {
 
   return (
     <main className="screen drawer settings">
-      <ScreenHeader back={{ label: 'Home', onClick: () => setTab('now') }}><h1 className="wordmark">Settings</h1></ScreenHeader>
+      <ScreenHeader><h1 className="wordmark">Settings</h1></ScreenHeader>
 
       {store.demo ? (
         <section>
