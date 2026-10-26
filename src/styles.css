@@ -12,7 +12,7 @@
   --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
   /* The island: its height, and how far it floats above the bottom of the screen. */
   --drawers-h: 48px;
-  --island-bottom: calc(env(safe-area-inset-bottom) + 18px);
+  --island-bottom: calc(env(safe-area-inset-bottom) + 28px);
   --gutter: 20px;
   /* Space above the first row of every screen; the fixed nav bar starts its content at the same height. */
   --top-pad: calc(max(16px, env(safe-area-inset-top)) + 4px);
@@ -351,7 +351,7 @@ section > p.small { margin-top: 8px; }
 
 /* Short screens (mobile Safari with its toolbars, smaller phones): tighten the main screen so it still fits without scrolling. */
 @media (max-height: 740px) {
-  :root { --island-bottom: calc(env(safe-area-inset-bottom) + 8px); }
+  :root { --island-bottom: calc(env(safe-area-inset-bottom) + 18px); }
   .screen.home { gap: 16px; }
   .screen.home .list:not(.two) .reading-row .row-main { padding: 9px 0 10px; }
   .screen.home .reading-row .row-main { padding: 8px 0 9px; }
