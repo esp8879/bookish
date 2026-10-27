@@ -10,9 +10,11 @@
   --red: #9A3B2E;
   --serif: 'Literata', 'Iowan Old Style', Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
-  /* The island: its height, and how far it floats above the bottom of the screen. */
-  --drawers-h: 48px;
-  --island-bottom: calc(env(safe-area-inset-bottom) + 28px);
+  /* The island, sized and placed like iOS's own floating tab bars (Instagram, Phone): 58px tall, 22px in from each
+     side, 23px above the bottom of the screen. */
+  --drawers-h: 58px;
+  --island-side: 22px;
+  --island-bottom: calc(env(safe-area-inset-bottom) + 23px);
   --gutter: 20px;
   /* Space above the first row of every screen; the fixed nav bar starts its content at the same height. */
   --top-pad: calc(max(16px, env(safe-area-inset-top)) + 4px);
@@ -103,9 +105,10 @@ em { font-style: italic; }
 /* The island: one paper pill floating at the bottom of every screen, Home · Queue · Stats · Settings, the current one
    marked. Paper, a hairline and small caps like the section labels; no glass, no shadow. It stays over the book page
    (a step deeper) and goes under sheets. */
-.island { position: fixed; left: 0; right: 0; bottom: var(--island-bottom); z-index: 35; width: max-content; max-width: calc(100vw - 2 * var(--gutter)); margin: 0 auto;
+.island { position: fixed; left: 0; right: 0; bottom: var(--island-bottom); z-index: 35; width: min(calc(100vw - 2 * var(--island-side)), calc(600px - 2 * var(--island-side))); margin: 0 auto;
   display: flex; gap: 2px; height: var(--drawers-h); padding: 4px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper-2); }
-.island button { padding: 0 13px; border-radius: 999px; font-size: 14px; font-weight: 600; font-variant: all-small-caps; letter-spacing: .1em; color: var(--muted); text-align: center; white-space: nowrap; }
+/* Equal-width tabs, the marked one a full-height chip, as in the system bars. */
+.island button { flex: 1 1 0; min-width: 0; padding: 0 2px; border-radius: 999px; font-size: 15px; font-weight: 600; font-variant: all-small-caps; letter-spacing: .08em; color: var(--muted); text-align: center; white-space: nowrap; }
 .island button.on { background: var(--island-on); color: var(--green); box-shadow: 0 0 0 1px var(--rule); }
 .island button:active { color: var(--ink); }
 /* Holds the island's place at the bottom of the main screen. */
@@ -351,7 +354,7 @@ section > p.small { margin-top: 8px; }
 
 /* Short screens (mobile Safari with its toolbars, smaller phones): tighten the main screen so it still fits without scrolling. */
 @media (max-height: 740px) {
-  :root { --island-bottom: calc(env(safe-area-inset-bottom) + 18px); }
+  :root { --island-bottom: calc(env(safe-area-inset-bottom) + 12px); }
   .screen.home { gap: 16px; }
   .screen.home .list:not(.two) .reading-row .row-main { padding: 9px 0 10px; }
   .screen.home .reading-row .row-main { padding: 8px 0 9px; }
