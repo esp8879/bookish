@@ -107,6 +107,19 @@ export const SearchIcon = () => (
   <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M12.6 12.6L17 17" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
 );
 
+/** The island's icons: one line weight and grid, drawn like the search icon so they read as one set. */
+const IslandIcon = ({ children }: { children: ReactNode }) => (
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{children}</svg>
+);
+/** A house. */
+export const HomeIcon = () => <IslandIcon><path d="M4 10.5L12 4l8 6.5" /><path d="M6.5 9v10.5h11V9" /><path d="M10 19.5V15h4v4.5" /></IslandIcon>;
+/** A stack of books, lying flat. */
+export const QueueIcon = () => <IslandIcon><rect x="5" y="4" width="14" height="4.5" rx="1" /><rect x="3.5" y="9.75" width="15" height="4.5" rx="1" /><rect x="5.5" y="15.5" width="14.5" height="4.5" rx="1" /></IslandIcon>;
+/** Three bars, like the months on the Stats screen. */
+export const StatsIcon = () => <IslandIcon><path d="M3.5 20.5h17" /><path d="M7 17V11M12 17V4.5M17 17V8" strokeWidth="2.4" /></IslandIcon>;
+/** Two sliders. */
+export const SettingsIcon = () => <IslandIcon><path d="M4 6.5h8.25M16.75 6.5H20M4 17.5h3.25M11.75 17.5H20" /><circle cx="14.5" cy="6.5" r="2.25" /><circle cx="9.5" cy="17.5" r="2.25" /></IslandIcon>;
+
 /** Section label in the card-catalog style: small caps with a hairline running to the edge. */
 export function Label({ children, right }: { children: ReactNode; right?: ReactNode }) {
   return <div className="label"><span>{children}</span><i />{right}</div>;

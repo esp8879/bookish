@@ -108,7 +108,7 @@ em { font-style: italic; }
 .island { position: fixed; left: 0; right: 0; bottom: var(--island-bottom); z-index: 35; width: min(calc(100vw - 2 * var(--island-side)), calc(600px - 2 * var(--island-side))); margin: 0 auto;
   display: flex; gap: 2px; height: var(--drawers-h); padding: 4px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper-2); }
 /* Equal-width tabs, the marked one a full-height chip, as in the system bars. */
-.island button { flex: 1 1 0; min-width: 0; padding: 0 2px; border-radius: 999px; font-size: 15px; font-weight: 600; font-variant: all-small-caps; letter-spacing: .08em; color: var(--muted); text-align: center; white-space: nowrap; }
+.island button { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; border-radius: 999px; color: var(--muted); }
 .island button.on { background: var(--island-on); color: var(--green); box-shadow: 0 0 0 1px var(--rule); }
 .island button:active { color: var(--ink); }
 /* Holds the island's place at the bottom of the main screen. */

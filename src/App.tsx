@@ -10,7 +10,7 @@ import { Settings } from './screens/Settings';
 import { BookPage } from './components/BookPage';
 import { AddBook } from './components/AddBook';
 import { FinishFlow } from './components/FinishFlow';
-import { Wordmark } from './components/common';
+import { HomeIcon, QueueIcon, SettingsIcon, StatsIcon, Wordmark } from './components/common';
 
 /** Paper band under the island on the drawer screens; its fade turns on only while content is scrolled under it. */
 function BottomBand({ tab }: { tab: string }) {
@@ -27,7 +27,10 @@ function BottomBand({ tab }: { tab: string }) {
   return <div className={`bottom-band${covering ? ' covering' : ''}`} aria-hidden><div /></div>;
 }
 
-const ISLAND: Tab[] = ['now', 'queue', 'stats', 'settings'];
+/** Icons rather than words, so all four tabs are the same size; each still says its name to VoiceOver and on hover. */
+const ISLAND: { tab: Tab; Icon: typeof HomeIcon }[] = [
+  { tab: 'now', Icon: HomeIcon }, { tab: 'queue', Icon: QueueIcon }, { tab: 'stats', Icon: StatsIcon }, { tab: 'settings', Icon: SettingsIcon },
+];
 
 /**
  * The island: every screen one tap from every other, floating at the bottom where the thumb already is.
@@ -43,7 +46,9 @@ function Island() {
   };
   return (
     <nav className="island" aria-label="Screens">
-      {ISLAND.map((t) => <button key={t} className={t === tab ? 'on' : ''} aria-current={t === tab ? 'page' : undefined} onClick={() => go(t)}>{TAB_NAMES[t]}</button>)}
+      {ISLAND.map(({ tab: t, Icon }) => (
+        <button key={t} className={t === tab ? 'on' : ''} aria-current={t === tab ? 'page' : undefined} aria-label={TAB_NAMES[t]} title={TAB_NAMES[t]} onClick={() => go(t)}><Icon /></button>
+      ))}
     </nav>
   );
 }

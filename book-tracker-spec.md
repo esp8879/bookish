@@ -36,7 +36,7 @@ Dates are calendar strings (`YYYY-MM-DD`, with `YYYY` allowed for imported 2025 
 
 ## Screens
 
-Navigation: **the island**, a paper pill floating at the bottom of every screen: **Home · Queue · Stats · Settings**, the current one marked. Every screen is one tap from every other; there are no back buttons except on the book page. Tapping the current screen closes a book page or scrolls to the top, and each screen keeps its scroll position.
+Navigation: **the island**, a paper pill floating at the bottom of every screen: **Home · Queue · Stats · Settings** as four line icons (a house, a stack of books, three bars, two sliders), the current one marked. Every screen is one tap from every other; there are no back buttons except on the book page. Tapping the current screen closes a book page or scrolls to the top, and each screen keeps its scroll position.
 
 **Fit:** the main screen fits an iPhone 17 Pro (402×874pt) without scrolling with up to **2 books reading and 5 up next** (1 reading is the usual case). Up Next titles and authors are one line each; with two books reading, their titles are one line too.
 
