@@ -3,7 +3,7 @@ import { useStore } from '../data/store';
 import { useUI } from '../ui';
 import { currentRead, lastRead, queue, searchText, UP_NEXT } from '../lib/books';
 import { QueueList, SetAside } from '../components/QueueList';
-import { PlusIcon, ScreenHeader } from '../components/common';
+import { PlusIcon, ScreenHeader, SearchIcon } from '../components/common';
 
 /** Every book you want to read, in order. The top five are Up Next on the main screen. */
 export function Queue() {
@@ -19,20 +19,31 @@ export function Queue() {
     const n = searchText(q);
     return n ? list.filter((b) => searchText(`${b.title} ${b.author}`).includes(n)) : list;
   }, [list, q]);
-  const searching = !!q.trim();
+  const [searching, setSearching] = useState(false);
 
   return (
     <main className="screen drawer">
-      <ScreenHeader action={<button className="nav-btn primary" onClick={() => setAdding(true)}><PlusIcon />Add book</button>}>
-        <h1 className="wordmark">Queue</h1>
-        {list.length > 0 && <span className="screen-sub">{list.length} {list.length === 1 ? 'book' : 'books'}</span>}
+      <ScreenHeader action={searching
+        ? <button className="nav-btn" onClick={() => { setSearching(false); setQ(''); }}>Done</button>
+        : <div className="nav-actions">
+            {list.length > 8 && <button className="icon-btn" aria-label="Search the queue" title="Search the queue" onClick={() => setSearching(true)}><SearchIcon /></button>}
+            <button className="nav-btn primary" onClick={() => setAdding(true)}><PlusIcon />Add book</button>
+          </div>}>
+        {searching ? (
+          <input type="search" className="search" placeholder="Titles, authors" aria-label="Search the queue" value={q} onChange={(e) => setQ(e.target.value)} autoFocus />
+        ) : (
+          /* The count is the first thing to go when the row is tight: it wraps out of sight rather than growing the bar. */
+          <div className="nav-title-fit">
+            <h1 className="wordmark">Queue</h1>
+            {list.length > 0 && <span className="screen-sub">{list.length} {list.length === 1 ? 'book' : 'books'}</span>}
+          </div>
+        )}
       </ScreenHeader>
-      {list.length > 8 && <input type="search" className="search" placeholder="Search the queue" value={q} onChange={(e) => setQ(e.target.value)} />}
       {list.length ? (
         <section>
           {/* Reordering or numbering a filtered list would mislead, so both are off while searching. */}
           <QueueList books={shown} queue={list} sortable={!searching} numbered={!searching} />
-          {searching && !shown.length && <p className="muted small pad">Nothing matches “{q}”.</p>}
+          {q.trim() && !shown.length && <p className="muted small pad">Nothing matches “{q}”.</p>}
         </section>
       ) : (
         <section className="empty">

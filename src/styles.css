@@ -74,10 +74,13 @@ em { font-style: italic; }
 .nav-btn.primary { background: var(--green); border-color: var(--green); color: var(--green-ink); }
 .nav-back:active, .nav-btn:active { filter: brightness(.96); transform: translateY(1px); }
 .nav-btn:disabled { opacity: .45; }
+.nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .screen-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 44px; }
 /* On the screens the island opens, the title sits in the fixed nav row, smaller, beside the screen's one action. */
 .screen-nav-title { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px; }
 .screen-nav-title .wordmark { font-size: 28px; }
+.nav-title-fit { display: flex; flex-wrap: wrap; align-items: baseline; align-content: flex-start; gap: 16px 10px; min-width: 0; max-height: 36px; overflow: hidden; }
+.nav-title-fit .screen-sub { white-space: nowrap; }
 .screen-nav-title .search { margin: 0; padding: 6px 12px; font-size: 16px; }
 .screen-title .search { margin: 0; }
 .screen-sub { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
