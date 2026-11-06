@@ -75,7 +75,8 @@ em { font-style: italic; }
 .nav-back:active, .nav-btn:active { filter: brightness(.96); transform: translateY(1px); }
 .nav-btn:disabled { opacity: .45; }
 .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-.screen-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 44px; }
+/* No shrinking: the book page has a fixed height, so on a long page a wrapped title would be squeezed onto the buttons below. */
+.screen-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 44px; flex-shrink: 0; }
 /* On the screens the island opens, the title sits in the fixed nav row, smaller, beside the screen's one action. */
 .screen-nav-title { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px; }
 .screen-nav-title .wordmark { font-size: 28px; }
@@ -352,6 +353,8 @@ section > p.small { margin-top: 8px; }
 /* Bottom band on the drawer screens: a paper margin the content scrolls behind (it's fixed, so it already positions its fade). */
 .bottom-band { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; max-width: 600px; margin: 0 auto; padding: 0 var(--gutter) var(--island-bottom); background: var(--paper); pointer-events: none; }
 .bottom-band > div { height: var(--drawers-h); }
+/* Above the book page (30), still under the island (35) and sheets (40). */
+.bottom-band.over-page { z-index: 31; }
 /* Drawer screens and the book page end clear of the island. */
 .screen.drawer, .page { padding-bottom: calc(var(--island-bottom) + var(--drawers-h) + 32px); }
 

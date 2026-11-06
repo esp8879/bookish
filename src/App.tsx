@@ -12,19 +12,26 @@ import { AddBook } from './components/AddBook';
 import { FinishFlow } from './components/FinishFlow';
 import { HomeIcon, QueueIcon, SettingsIcon, StatsIcon, Wordmark } from './components/common';
 
-/** Paper band under the island on the drawer screens; its fade turns on only while content is scrolled under it. */
-function BottomBand({ tab }: { tab: string }) {
+/**
+ * Paper band under the island on the drawer screens and the book page, so nothing shows around or below it.
+ * Its fade turns on only while content is scrolled under it. The book page scrolls inside its own overlay, the other screens the window.
+ */
+function BottomBand({ tab, overPage }: { tab: string; overPage: boolean }) {
   const [covering, setCovering] = useState(false);
   useEffect(() => {
-    const check = () => setCovering(window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 2);
+    const box = overPage ? document.querySelector<HTMLElement>('.page') : null;
+    const check = () => setCovering(box
+      ? box.scrollTop + box.clientHeight < box.scrollHeight - 2
+      : window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 2);
     check();
     const ro = new ResizeObserver(check);
-    ro.observe(document.body);
-    window.addEventListener('scroll', check, { passive: true });
+    if (box) Array.from(box.children).forEach((c) => ro.observe(c)); else ro.observe(document.body);
+    const target: HTMLElement | Window = box ?? window;
+    target.addEventListener('scroll', check, { passive: true });
     window.addEventListener('resize', check);
-    return () => { ro.disconnect(); window.removeEventListener('scroll', check); window.removeEventListener('resize', check); };
-  }, [tab]);
-  return <div className={`bottom-band${covering ? ' covering' : ''}`} aria-hidden><div /></div>;
+    return () => { ro.disconnect(); target.removeEventListener('scroll', check); window.removeEventListener('resize', check); };
+  }, [tab, overPage]);
+  return <div className={`bottom-band${overPage ? ' over-page' : ''}${covering ? ' covering' : ''}`} aria-hidden><div /></div>;
 }
 
 /** Icons rather than words, so all four tabs are the same size; each still says its name to VoiceOver and on hover. */
@@ -77,8 +84,8 @@ function Shell() {
       {tab === 'queue' && <Queue />}
       {tab === 'stats' && <Stats />}
       {tab === 'settings' && <Settings />}
-      {/* Drawer screens end in a paper band under the island, that content scrolls behind. */}
-      {tab !== 'now' && <BottomBand tab={tab} />}
+      {/* Drawer screens and the book page end in a paper band under the island, that content scrolls behind. */}
+      {(tab !== 'now' || bookId) && <BottomBand tab={tab} overPage={!!bookId} />}
       {bookId && <BookPage key={bookId} id={bookId} />}
       <Island />
       {adding && <AddBook />}
