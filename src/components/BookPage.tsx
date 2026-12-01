@@ -127,7 +127,7 @@ export function BookPage({ id }: { id: string }) {
 
       {book.reads.length > 0 && (
         <section>
-          <Label>{book.reads.length > 1 ? 'Reads' : 'Read'}</Label>
+          <Label>History</Label>
           <ol className="reads">
             {[...book.reads].reverse().map((r) => (
               <li key={r.id}>

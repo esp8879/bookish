@@ -73,12 +73,12 @@ Sheets (Finish, Add) keep Cancel and Save pinned at the top and ride above the i
 
 ## Look and feel
 
-Paper-like, warm, library-esque in type and structure, not in textures. No wood, grain or leather. No emoji.
+A reading room at night: library-esque in type and structure, not in textures. No wood, grain or leather. No emoji.
 
-- **Light theme:**
-  - Paper `#F5F0E6`, ink `#2B2520`, muted `#7A6F63`.
-  - Accent is **library green** `#3F5B4A`.
-- **Dark theme** (follows the system setting): warm dark `#1D1915` with cream text.
+- **One theme, dark only** (no light theme, no system switch):
+  - Paper is library-table green `#13201A`, ink `#E5ECE5`, muted `#8DA095`, rules `#2A3D33`.
+  - Accent is **brass** `#CFAA62`: the wordmark's dot, primary actions, links, the finish stamp, the month bars.
+- **Buttons:** top-bar buttons are plain brass text, as in iOS (‹ Home, Edit, Done, + Add book); actions in the page are 8px rounded rectangles; the island and its chip stay pills.
 - **Type:**
   - A bookish serif (Literata or Newsreader, self-hosted for offline) for titles and notes.
   - A quiet sans for UI.

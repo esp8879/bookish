@@ -63,7 +63,7 @@ export function Home() {
       {loaded && !empty && (
         <section>
           <Label>Up Next</Label>
-          {q.length ? <QueueList books={q.slice(0, UP_NEXT)} queue={q} /> : <p className="muted small pad">The queue is empty. Add books on the Queue screen.</p>}
+          {q.length ? <QueueList books={q.slice(0, UP_NEXT)} queue={q} handles={false} /> : <p className="muted small pad">The queue is empty. Add books on the Queue screen.</p>}
         </section>
       )}
 

@@ -5,8 +5,9 @@ import { readFileSync } from 'node:fs';
 
 const font = (f) => `data:font/woff2;base64,${readFileSync(`public/fonts/${f}`).toString('base64')}`;
 const themes = {
-  light: { ink: '#2B2520', muted: '#7A6F63', green: '#3F5B4A', rule: '#D9D0C1' },
-  dark: { ink: '#EDE5D6', muted: '#A09481', green: '#8FB39C', rule: '#3A332B' },
+  // GitHub shows the README on white or near-black; the app itself is dark only. Brass, darkened for the light page.
+  light: { ink: '#1F2A25', muted: '#5F6E66', green: '#8A6A2A', rule: '#D5DCD7' },
+  dark: { ink: '#E5ECE5', muted: '#8DA095', green: '#CFAA62', rule: '#2A3D33' },
 };
 
 const html = (t) => `<!doctype html><html><head><style>

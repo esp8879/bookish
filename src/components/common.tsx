@@ -81,7 +81,7 @@ export function ScreenHeader({ back, action, children }: { back?: { label: strin
       <div ref={nav} className={`screen-nav${scrolled ? ' scrolled' : ''}`}>
         {back ? (
           <button className="nav-back" onClick={back.onClick}>
-            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden><path d="M8.5 3L4.5 7l4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
             {back.label}
           </button>
         ) : <div className="screen-nav-title">{children}</div>}
@@ -97,7 +97,7 @@ export const PlusIcon = () => (
   <svg width="13" height="13" viewBox="0 0 13 13" aria-hidden><path d="M6.5 2v9M2 6.5h9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
 );
 
-/** The name, set like a dictionary headword: book·ish, the syllable dot in library green. On the main screen only as the mini mark. */
+/** The name, set like a dictionary headword: book·ish, the syllable dot in brass. On the main screen only as the mini mark. */
 export function Wordmark({ size }: { size?: 'big' | 'small' | 'mini' }) {
   return <span className={`wordmark${size ? ` ${size}` : ''}`} aria-label="bookish">book<span className="wm-dot" aria-hidden>·</span>ish</span>;
 }
@@ -113,8 +113,8 @@ const IslandIcon = ({ children }: { children: ReactNode }) => (
 );
 /** A house. */
 export const HomeIcon = () => <IslandIcon><path d="M4 10.5L12 4l8 6.5" /><path d="M6.5 9v10.5h11V9" /><path d="M10 19.5V15h4v4.5" /></IslandIcon>;
-/** A stack of books, lying flat. */
-export const QueueIcon = () => <IslandIcon><rect x="5" y="4" width="14" height="4.5" rx="1" /><rect x="3.5" y="9.75" width="15" height="4.5" rx="1" /><rect x="5.5" y="15.5" width="14.5" height="4.5" rx="1" /></IslandIcon>;
+/** A numbered list: the queue is an order, first to last. */
+export const QueueIcon = () => <IslandIcon><path d="M11 6.5h9M11 12h9M11 17.5h9" /><path d="M4.5 5l1.5-1v5" /><path d="M4.25 14.25a1.6 1.6 0 0 1 3.1.5c0 .9-.8 1.4-1.5 2.1L4.25 18.5h3.25" /></IslandIcon>;
 /** Three bars, like the months on the Stats screen. */
 export const StatsIcon = () => <IslandIcon><path d="M3.5 20.5h17" /><path d="M7 17V11M12 17V4.5M17 17V8" strokeWidth="2.4" /></IslandIcon>;
 /** Two sliders. */

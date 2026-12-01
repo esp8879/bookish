@@ -5,18 +5,17 @@ import { history, matchesSearch, years, yearStats, type HistoryItem } from '../l
 import { fmtRange, MONTH_NAMES, yearOf } from '../lib/dates';
 import { Label, ScreenHeader, SearchIcon } from '../components/common';
 
-/** Finished books per month: one series, so no legend; the busiest month is labeled, the rest on tap. */
+/** Finished books per month: one series, so no legend; a month's number shows only when it's tapped or hovered. */
 function MonthBars({ counts }: { counts: number[] }) {
   const [tip, setTip] = useState<number | null>(null);
   const max = Math.max(1, ...counts);
-  const peak = counts.indexOf(Math.max(...counts));
   return (
     <figure className="bars" aria-label="Books finished per month">
       <div className="bars-plot" onPointerLeave={() => setTip(null)}>
         {counts.map((c, i) => (
           <button key={i} className={`bar-slot${tip === i ? ' on' : ''}`} aria-label={`${MONTH_NAMES[i]}: ${c} ${c === 1 ? 'book' : 'books'}`}
             onPointerEnter={() => setTip(i)} onClick={() => setTip(tip === i ? null : i)}>
-            {(tip === i || (tip == null && i === peak && c > 0)) && <span className="bar-value">{c}</span>}
+            {tip === i && <span className="bar-value">{c}</span>}
             {c > 0 && <span className="bar" style={{ height: `${(c / max) * 100}%` }} />}
           </button>
         ))}

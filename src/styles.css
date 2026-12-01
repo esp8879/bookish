@@ -1,15 +1,17 @@
-/* Paper and ink. Library-esque in type and structure, never in texture. */
+/* One theme: the reading room at night. Library-table green for the paper, brass for the lamp; library-esque in type
+   and structure, never in texture. */
 :root {
-  --paper: #F5F0E6; --paper-2: #EDE6D8; --paper-3: #E4DBCA;
+  --paper: #13201A; --paper-2: #1A2A22; --paper-3: #24352C;
   /* Paper as channels, so fades go from paper-at-zero to paper with no colour shift. */
-  --paper-rgb: 245 240 230;
-  --ink: #2B2520; --muted: #7A6F63; --rule: #D9D0C1;
+  --paper-rgb: 19 32 26;
+  --ink: #E5ECE5; --muted: #8DA095; --rule: #2A3D33;
   /* The island's marked tab: a chip lighter than the pill. */
-  --island-on: var(--paper);
-  --green: #3F5B4A; --green-ink: #F5F0E6; --green-wash: rgba(63, 91, 74, .08);
-  --red: #9A3B2E;
+  --island-on: var(--paper-3);
+  /* Brass: the one accent (the wordmark's dot, primary actions, links, the finish stamp, the month bars). */
+  --accent: #CFAA62; --on-accent: #13201A; --accent-wash: rgba(207, 170, 98, .1);
+  --red: #E48C7A;
   /* Dims the screen behind a sheet, so the sheet is the only thing at full strength. */
-  --scrim: rgba(29, 25, 21, .32);
+  --scrim: rgba(0, 0, 0, .6);
   --serif: 'Literata', 'Iowan Old Style', Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
   /* The island, sized and placed like iOS's own floating tab bars (Instagram, Phone): 58px tall, 22px in from each
@@ -21,20 +23,7 @@
   /* Space above the first row of every screen; the fixed nav bar starts its content at the same height. */
   --top-pad: calc(max(16px, env(safe-area-inset-top)) + 4px);
   --section: 32px;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #1D1915; --paper-2: #27221C; --paper-3: #322B24;
-    --paper-rgb: 29 25 21;
-    --ink: #EDE5D6; --muted: #A09481; --rule: #3A332B;
-    --island-on: var(--paper-3);
-    --green: #8FB39C; --green-ink: #1D1915; --green-wash: rgba(143, 179, 156, .1);
-    --red: #E08A78;
-    /* The light theme's warm-dark scrim matches dark paper and dims nothing; black does. */
-    --scrim: rgba(0, 0, 0, .6);
-    color-scheme: dark;
-  }
+  color-scheme: dark;
 }
 @font-face { font-family: 'Literata'; font-style: normal; font-weight: 200 900; font-display: swap; src: url('/fonts/literata.woff2') format('woff2-variations'); }
 @font-face { font-family: 'Literata'; font-style: italic; font-weight: 200 900; font-display: swap; src: url('/fonts/literata-italic.woff2') format('woff2-variations'); }
@@ -72,13 +61,16 @@ em { font-style: italic; }
 .screen-nav::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 22px; pointer-events: none; opacity: 0; transition: opacity .15s;
   background: linear-gradient(to bottom, rgb(var(--paper-rgb)), rgb(var(--paper-rgb) / 0)); }
 .screen-nav.scrolled::after { opacity: 1; }
-/* Back: a soft pill with a chevron, clearly a button. Actions: outlined pills; the primary one (Add book) filled green. */
-.nav-back { display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 14px 0 9px; border-radius: 999px; background: var(--paper-2); color: var(--ink); font-size: 15px; font-weight: 600; }
-.nav-btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--rule); color: var(--ink); font-size: 14px; font-weight: 600; white-space: nowrap; }
-.nav-btn.primary { background: var(--green); border-color: var(--green); color: var(--green-ink); }
-.nav-back:active, .nav-btn:active { filter: brightness(.96); transform: translateY(1px); }
+/* Top-bar buttons are plain text in brass, as in iOS's own bars (Back, Edit, Done, Add book); a negative margin keeps
+   the text on the gutter while the tap target stays 44px wide. Actions in the page are rounded rectangles (.btn). */
+.nav-back, .nav-btn, .icon-btn { display: inline-flex; align-items: center; justify-content: center; gap: 2px; height: 36px; min-width: 44px; padding: 0 8px; margin: 0 -8px; border-radius: 8px; background: none; border: 0;
+  color: var(--accent); font-size: 17px; font-weight: 500; white-space: nowrap; }
+.nav-back { padding-left: 4px; margin-left: -4px; }
+.nav-btn { justify-content: center; }
+.nav-btn.primary { font-weight: 600; gap: 5px; }
+.nav-back:active, .nav-btn:active, .icon-btn:active { opacity: .55; }
 .nav-btn:disabled { opacity: .45; }
-.nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.nav-actions { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
 /* No shrinking: the book page has a fixed height, so on a long page a wrapped title would be squeezed onto the buttons below. */
 .screen-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 44px; flex-shrink: 0; }
 /* On the screens the island opens, the title sits in the fixed nav row, smaller, beside the screen's one action. */
@@ -93,7 +85,7 @@ em { font-style: italic; }
 .wordmark.big { font-size: 52px; }
 .wordmark.small { font-size: 20px; }
 .wordmark.mini { font-size: 19px; letter-spacing: 0; line-height: 1; }
-.wm-dot { color: var(--green); padding: 0 .02em; }
+.wm-dot { color: var(--accent); padding: 0 .02em; }
 
 /* Main screen on a phone: pinned to the viewport, never scrolled by the page (it scrolls itself only if it ever
    overflows), sized to fit an iPhone 17 Pro with two books reading and five up next. */
@@ -117,7 +109,7 @@ em { font-style: italic; }
   display: flex; gap: 2px; height: var(--drawers-h); padding: 4px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper-2); }
 /* Equal-width tabs, the marked one a full-height chip, as in the system bars. */
 .island button { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; border-radius: 999px; color: var(--muted); }
-.island button.on { background: var(--island-on); color: var(--green); box-shadow: 0 0 0 1px var(--rule); }
+.island button.on { background: var(--island-on); color: var(--accent); box-shadow: 0 0 0 1px var(--rule); }
 .island button:active { color: var(--ink); }
 /* Holds the island's place at the bottom of the main screen. */
 .island-space { margin-top: auto; flex-shrink: 0; height: var(--drawers-h); }
@@ -129,8 +121,8 @@ em { font-style: italic; }
 
 /* Sentence case at regular weight, so the status reads apart from the small-caps ledger line beneath it. */
 .sync { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; font-size: 13px; font-weight: 400; color: var(--muted); letter-spacing: 0; white-space: nowrap; }
-.sync i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
-.sync.busy i { background: transparent; border: 1.5px solid var(--green); }
+.sync i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.sync.busy i { background: transparent; border: 1.5px solid var(--accent); }
 .sync.wait { color: var(--ink); }
 .sync.wait i { background: var(--red); }
 
@@ -170,14 +162,15 @@ em { font-style: italic; }
 .swipe-front.dragging { transition: none; }
 .swipe-actions { position: absolute; top: 0; right: 0; bottom: 0; display: flex; }
 .swipe-actions button { width: 82px; font-size: 13px; font-weight: 600; text-align: center; padding: 0 6px; line-height: 1.2; }
-.sw-finish { background: var(--green); color: var(--green-ink); }
+.sw-finish { background: var(--accent); color: var(--on-accent); }
 .sw-dnf { background: var(--paper-3); color: var(--ink); }
 .sw-edit { background: var(--paper-2); color: var(--ink); }
 
 .shelf > li { position: relative; background: var(--paper); transition: transform .18s ease; }
 .shelf.dragging > li { transition: transform .18s ease; }
-.shelf > li.lifted { transition: none; z-index: 2; box-shadow: 0 8px 24px rgba(43, 37, 32, .14); border-radius: 6px; }
+.shelf > li.lifted { transition: none; z-index: 2; box-shadow: 0 8px 24px rgba(0, 0, 0, .4); border-radius: 6px; }
 .shelf .btn.small { flex-shrink: 0; }
+.shelf.hold .row-main { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .handle { touch-action: none; padding: 14px 4px 14px 14px; color: var(--muted); cursor: grab; display: inline-flex; }
 .shelf > li.lifted .handle { cursor: grabbing; color: var(--ink); }
 
@@ -193,10 +186,10 @@ em { font-style: italic; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--rule); border-radius: 8px; font-size: 15px; font-weight: 600; color: var(--ink); background: transparent; white-space: nowrap; text-align: center; }
 .btn:active { background: var(--paper-2); }
 .btn:disabled { opacity: .4; }
-.btn.primary { background: var(--green); border-color: var(--green); color: var(--green-ink); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .btn.primary:active { filter: brightness(1.1); }
 .btn.danger { color: var(--red); }
-.btn.link { border: 0; padding: 0 10px; min-height: 44px; color: var(--green); }
+.btn.link { border: 0; padding: 0 10px; min-height: 44px; color: var(--accent); }
 .btn.link:active { background: none; opacity: .6; }
 .btn.small { font-size: 14px; min-height: 40px; padding: 0 12px; }
 .btn.link.small { min-height: 36px; }
@@ -208,7 +201,7 @@ input[type=text], input[type=search], input[type=date], input:not([type]), selec
   width: 100%; font-size: 17px; padding: 11px 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper-2); color: var(--ink); outline: none; -webkit-appearance: none; appearance: none;
 }
 input[type=date] { min-height: 46px; font-variant-numeric: tabular-nums; }
-input:focus, select:focus, textarea:focus { border-color: var(--green); }
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
 input::placeholder, textarea::placeholder { color: var(--muted); opacity: .8; }
 .note-input { font-family: var(--serif); font-size: 17px; line-height: 1.5; resize: none; min-height: 96px; }
 select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 32px; font-size: 15px; }
@@ -221,13 +214,13 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 
 .seg { display: flex; border: 1px solid var(--rule); border-radius: 8px; padding: 3px; gap: 3px; }
 .seg button { flex: 1; min-height: 38px; border-radius: 6px; font-size: 14px; font-weight: 600; color: var(--muted); text-align: center; }
-.seg button.on { background: var(--green); color: var(--green-ink); }
+.seg button.on { background: var(--accent); color: var(--on-accent); }
 
 .hint-box { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 
 /* --- sheets, page, toast ---------------------------------------------------- */
 .sheet-backdrop { position: fixed; inset: 0; z-index: 40; background: var(--scrim); animation: fade .15s; }
-.sheet { position: fixed; left: 0; right: 0; bottom: var(--kb, 0px); z-index: 41; max-width: 600px; margin: 0 auto; max-height: min(92vh, calc(var(--vvh, 100vh) - 12px)); overflow-y: auto; background: var(--paper); border-top: 1px solid var(--rule); border-radius: 14px 14px 0 0; padding: 18px 20px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 16px; box-shadow: 0 -12px 40px rgba(29, 25, 21, .16); animation: up .2s ease-out; }
+.sheet { position: fixed; left: 0; right: 0; bottom: var(--kb, 0px); z-index: 41; max-width: 600px; margin: 0 auto; max-height: min(92vh, calc(var(--vvh, 100vh) - 12px)); overflow-y: auto; background: var(--paper); border-top: 1px solid var(--rule); border-radius: 14px 14px 0 0; padding: 18px 20px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 16px; box-shadow: 0 -12px 40px rgba(0, 0, 0, .4); animation: up .2s ease-out; }
 .sheet.kb { padding-bottom: 16px; border-radius: 14px 14px 0 0; }
 /* Form sheets (Cancel / Save) on a phone: a page sheet hung from the top of the visible screen to its bottom. iOS reports the
    keyboard's height only after it has slid in, so a sheet resting on the keyboard sat under it, then jumped; anchored at the
@@ -254,17 +247,17 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 /* The status in sentence case, so it reads as content under the small-caps section label, not as a second label. */
 .read-meta span:first-child { font-weight: 600; font-size: 15px; color: var(--ink); }
 .read-entry .note { font-size: 16px; opacity: 1; }
-.add-note { font-size: 14px; color: var(--green); font-weight: 600; }
+.add-note { font-size: 14px; color: var(--accent); font-weight: 600; }
 .editor { display: flex; flex-direction: column; gap: 14px; padding: 14px 0; }
 .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .highlights { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
-.highlights blockquote { margin: 0; padding-left: 14px; border-left: 2px solid var(--green); font-family: var(--serif); font-size: 16px; line-height: 1.55; white-space: pre-wrap; }
+.highlights blockquote { margin: 0; padding-left: 14px; border-left: 2px solid var(--accent); font-family: var(--serif); font-size: 16px; line-height: 1.55; white-space: pre-wrap; }
 /* Remove is undoable and secondary to the passage: muted like the location beside it. */
 .hl-meta button { margin-left: auto; margin-right: -10px; }
 .hl-meta .btn.link { color: var(--muted); font-weight: 500; }
 .hl-meta { display: flex; justify-content: space-between; align-items: center; padding-left: 16px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--island-bottom) + var(--drawers-h) + 12px); z-index: 60; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 8px; display: flex; gap: 14px; align-items: center; font-size: 15px; min-width: 240px; max-width: calc(100vw - 32px); box-shadow: 0 8px 28px rgba(29, 25, 21, .25); animation: fade .15s; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--island-bottom) + var(--drawers-h) + 12px); z-index: 60; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 8px; display: flex; gap: 14px; align-items: center; font-size: 15px; min-width: 240px; max-width: calc(100vw - 32px); box-shadow: 0 8px 28px rgba(0, 0, 0, .45); animation: fade .15s; }
 .toast button { color: var(--paper); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
 .update-scrim { position: fixed; inset: 0; z-index: 80; background: radial-gradient(ellipse at 50% 45%, rgba(18, 15, 12, .74), rgba(18, 15, 12, .92)); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 24px; }
@@ -276,8 +269,6 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .year-select svg { color: var(--muted); margin-top: 6px; }
 /* The native select sits invisibly over the heading, so tapping the year opens the system picker. */
 .year-select select { position: absolute; inset: 0; opacity: 0; width: 100%; -webkit-appearance: none; appearance: none; font-size: 16px; }
-.icon-btn { width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--paper-2); color: var(--ink); }
-.icon-btn:active { color: var(--ink); }
 .pace { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding-top: 6px; }
 .pace dt { font-size: 12px; font-weight: 600; font-variant: all-small-caps; letter-spacing: .12em; color: var(--muted); }
 .pace dd { margin: 4px 0 0; display: flex; flex-direction: column; gap: 3px; }
@@ -295,7 +286,7 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .bars { margin: 8px 0 0; }
 .bars-plot { display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; height: 132px; border-bottom: 1px solid var(--rule); padding-top: 22px; }
 .bar-slot { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
-.bar { width: min(18px, 62%); background: var(--green); border-radius: 4px 4px 0 0; min-height: 3px; }
+.bar { width: min(18px, 62%); background: var(--accent); border-radius: 4px 4px 0 0; min-height: 3px; }
 .bar-slot.on .bar { filter: brightness(1.15); }
 .bar-value { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); padding-bottom: 4px; line-height: 1; }
 .bars-axis { display: grid; grid-template-columns: repeat(12, 1fr); text-align: center; font-size: 12px; color: var(--muted); padding-top: 6px; }
@@ -314,10 +305,10 @@ section > p.small { margin-top: 8px; }
 .lede { font-family: var(--serif); font-size: 21px; line-height: 1.4; }
 .welcome .stack { margin-top: 18px; }
 
-/* The finish moment: a circulation-desk date stamp, double-ruled in library green, pressed onto the sheet once. */
+/* The finish moment: a circulation-desk date stamp, double-ruled in brass, pressed onto the sheet once. */
 .finish-moment { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 12px 0 4px; text-align: center; }
-.stamp { display: inline-flex; flex-direction: column; align-items: center; gap: 1px; padding: 9px 20px 8px; border: 2px solid var(--green); border-radius: 6px; color: var(--green);
-  box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--green); font-weight: 700; font-variant: all-small-caps; letter-spacing: .2em; line-height: 1.15;
+.stamp { display: inline-flex; flex-direction: column; align-items: center; gap: 1px; padding: 9px 20px 8px; border: 2px solid var(--accent); border-radius: 6px; color: var(--accent);
+  box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--accent); font-weight: 700; font-variant: all-small-caps; letter-spacing: .2em; line-height: 1.15;
   transform: rotate(-3deg); animation: stamp .34s cubic-bezier(.2, .9, .3, 1.2) .12s both; }
 .stamp > span:first-child { font-size: 22px; }
 .stamp-date { font-size: 14px; letter-spacing: .16em; font-variant-numeric: tabular-nums; }
@@ -327,25 +318,25 @@ section > p.small { margin-top: 8px; }
   60% { opacity: 1; transform: rotate(-2.5deg) scale(.96); }
   100% { transform: rotate(-3deg) scale(1); }
 }
-/* After a finish, the year's count on the main screen rolls up to its new number in green, then settles back to the ledger's grey. */
+/* After a finish, the year's count on the main screen rolls up to its new number in brass, then settles back to the ledger's grey. */
 .ledger-n { display: inline-block; }
 .ledger-n.tick { animation: ledger-tick 2s ease-out .25s both; }
 @keyframes ledger-tick {
-  0% { transform: translateY(.9em); opacity: 0; color: var(--green); }
-  18% { transform: none; opacity: 1; color: var(--green); }
-  65% { color: var(--green); }
+  0% { transform: translateY(.9em); opacity: 0; color: var(--accent); }
+  18% { transform: none; opacity: 1; color: var(--accent); }
+  65% { color: var(--accent); }
   100% { color: var(--muted); }
 }
 @keyframes fade { from { opacity: 0; } }
 @keyframes up { from { transform: translateY(24px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-.book-pos { font-size: 13px; font-weight: 600; font-variant: all-small-caps; letter-spacing: .1em; color: var(--green); }
+.book-pos { font-size: 13px; font-weight: 600; font-variant: all-small-caps; letter-spacing: .1em; color: var(--accent); }
 .set-aside { font-size: 13px; color: var(--muted); font-style: italic; margin-top: 2px; }
 .note.clamp.one { -webkit-line-clamp: 1; font-size: 14px; margin-top: 0; }
-/* Up Next cue on the Queue tab: a small green numeral beside the top five. */
-.shelf.numbered .pos { width: 14px; margin-right: -4px; flex-shrink: 0; align-self: center; font-family: var(--serif); font-size: 14px; font-weight: 600; color: var(--green); font-variant-numeric: tabular-nums; text-align: left; }
+/* Up Next cue on the Queue tab: a small brass numeral beside the top five. */
+.shelf.numbered .pos { width: 14px; margin-right: -4px; flex-shrink: 0; align-self: center; font-family: var(--serif); font-size: 14px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; text-align: left; }
 .check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.35; }
-.check input { width: 20px; height: 20px; margin: 0; accent-color: var(--green); flex-shrink: 0; }
+.check input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); flex-shrink: 0; }
 
 .dnf-toggle { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; font-size: 15px; font-weight: 600; font-variant: all-small-caps; letter-spacing: .14em; color: var(--muted); }
 .dnf-toggle i { flex: 1; border-top: 1px solid var(--rule); }
@@ -373,24 +364,22 @@ section > p.small { margin-top: 8px; }
 }
 
 /* --- pointer and keyboard ------------------------------------------------- */
-:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 input:focus-visible, textarea:focus-visible, select:focus-visible { outline: none; }
 .hover-actions { display: none; }
 @media (hover: hover) and (pointer: fine) {
   .btn:hover { background: var(--paper-2); }
-  .btn.primary:hover { background: var(--green); filter: brightness(1.08); }
+  .btn.primary:hover { background: var(--accent); filter: brightness(1.08); }
   .btn.link:hover { background: none; text-decoration: underline; text-underline-offset: 3px; }
-  button.row-main:hover .title, .read-entry:hover .read-meta span:first-child { color: var(--green); }
+  button.row-main:hover .title, .read-entry:hover .read-meta span:first-child { color: var(--accent); }
   .island button:not(.on):hover { color: var(--ink); }
-  .nav-back:hover, .icon-btn:hover { background: var(--paper-3); }
-  .nav-btn:hover { background: var(--paper-2); }
-  .nav-btn.primary:hover { background: var(--green); filter: brightness(1.08); }
+  .nav-back:hover, .nav-btn:hover, .icon-btn:hover { background: var(--paper-2); }
   /* Swipe isn't a pointer gesture: the same actions appear on hover or keyboard focus. */
   /* They sit on the author line, which is short, so a long title is never covered; a fade on the left edge
      softens them over a long author name instead of cutting it off. */
   .reading-row .hover-actions { display: flex; position: absolute; right: 0; bottom: 10px; z-index: 2; gap: 6px; padding-left: 28px; opacity: 0; pointer-events: none; transition: opacity .12s;
     background: linear-gradient(to right, rgb(var(--paper-rgb) / 0), rgb(var(--paper-rgb)) 24px); }
-  .reading-row .hover-actions .btn { min-height: 30px; padding: 0 10px; font-size: 13px; border-radius: 999px; }
+  .reading-row .hover-actions .btn { min-height: 30px; padding: 0 10px; font-size: 13px; }
   .reading-row:hover .hover-actions, .reading-row:focus-within .hover-actions { opacity: 1; pointer-events: auto; }
 }
 
@@ -400,11 +389,11 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
   /* Layout and spacing stay exactly as on a phone (drawers row pinned at the bottom, the same band on drawer screens);
      only the top padding opens up a little. */
   /* Sheets become centred dialogs rather than bottom sheets. */
-  .sheet { top: 12vh; bottom: auto; max-height: 76vh; border: 1px solid var(--rule); border-radius: 14px; padding-bottom: 24px; box-shadow: 0 24px 60px rgba(29, 25, 21, .22); }
+  .sheet { top: 12vh; bottom: auto; max-height: 76vh; border: 1px solid var(--rule); border-radius: 14px; padding-bottom: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, .5); }
 }
 
 /* Demo: a quiet note under the main screen's head, with the way out to a real library. */
-.demo-note { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; margin: -8px 0 -4px; border-radius: 8px; background: var(--green-wash); font-size: 13px; color: var(--muted); }
+.demo-note { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; margin: -8px 0 -4px; border-radius: 8px; background: var(--accent-wash); font-size: 13px; color: var(--muted); }
 .demo-note .btn.link { flex-shrink: 0; margin-right: -6px; min-height: 32px; padding: 0 6px; }
 a.btn { text-decoration: none; }
 .demo-link { align-self: flex-start; margin-left: -10px; }

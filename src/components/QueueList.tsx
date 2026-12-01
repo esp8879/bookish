@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
 import type { Book } from '../types';
 import { lastRead, rankAt, UP_NEXT } from '../lib/books';
 import { daysBetween, fmtDate, isFullDate } from '../lib/dates';
@@ -7,6 +7,10 @@ import { useUI } from '../ui';
 
 /** How far the list's scroll container has scrolled: the main screen scrolls itself (if it ever overflows), other screens scroll the page. */
 const scrollTop = (el: HTMLElement) => (el.closest('.screen.home') as HTMLElement | null)?.scrollTop ?? window.scrollY;
+
+/** How long a press on a handle-less row must hold before the row lifts, and how far the finger may wander meanwhile. */
+const HOLD_MS = 350;
+const HOLD_SLOP = 8;
 
 interface Drag { id: string; from: number; to: number; startY: number; scrollY: number; dy: number; tops: number[]; heights: number[] }
 
@@ -27,19 +31,53 @@ export function SetAside({ book }: { book: Book }) {
  * The queue, or its first rows (Up Next on Home), reordered by dragging the handle.
  * `queue` is the whole queue in order, so a move on Home lands in the right place in the full list.
  * `numbered` marks the Up Next rows with a small numeral.
+ * `handles={false}` (Home) drops the handles: a row lifts after a press-and-hold instead, so a glance at Up Next isn't an editing screen.
  */
-export function QueueList({ books, queue, sortable = true, numbered = false }: { books: Book[]; queue: Book[]; sortable?: boolean; numbered?: boolean }) {
+export function QueueList({ books, queue, sortable = true, numbered = false, handles = true }: { books: Book[]; queue: Book[]; sortable?: boolean; numbered?: boolean; handles?: boolean }) {
   const { update } = useStore();
   const { openBook } = useUI();
+  const list = useRef<HTMLOListElement>(null);
   const rows = useRef<(HTMLLIElement | null)[]>([]);
   const [drag, setDrag] = useState<Drag | null>(null);
+  const dragging = useRef(false);
+  dragging.current = drag != null;
+  /** A press on a handle-less row, waiting to become a drag. */
+  const hold = useRef<{ timer: number; x: number; y: number } | null>(null);
+  /** A drag just ended on this row: swallow the click that follows so it doesn't open the book. */
+  const dropped = useRef(false);
 
+  // Once a row is lifted, the finger moving must drag it rather than scroll the screen (iOS ignores touch-action set mid-gesture).
+  useEffect(() => {
+    const el = list.current;
+    if (!el) return;
+    const stop = (e: TouchEvent) => { if (dragging.current) e.preventDefault(); };
+    el.addEventListener('touchmove', stop, { passive: false });
+    return () => el.removeEventListener('touchmove', stop);
+  }, []);
+
+  const begin = (el: HTMLElement, pointerId: number, y: number, i: number) => {
+    // After a hold the pointer may already be gone (lifted just as the timer fired); the drag then simply ends on the next up.
+    try { el.setPointerCapture(pointerId); } catch { /* no active pointer */ }
+    const rects = rows.current.slice(0, books.length).map((r) => r!.getBoundingClientRect());
+    setDrag({ id: books[i].id, from: i, to: i, startY: y, scrollY: scrollTop(el), dy: 0, tops: rects.map((r) => r.top), heights: rects.map((r) => r.height) });
+  };
   const down = (e: PointerEvent, i: number) => {
     e.preventDefault();
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-    const rects = rows.current.slice(0, books.length).map((r) => r!.getBoundingClientRect());
-    setDrag({ id: books[i].id, from: i, to: i, startY: e.clientY, scrollY: scrollTop(e.currentTarget as HTMLElement), dy: 0, tops: rects.map((r) => r.top), heights: rects.map((r) => r.height) });
+    begin(e.currentTarget as HTMLElement, e.pointerId, e.clientY, i);
   };
+  const cancelHold = () => { if (hold.current) { clearTimeout(hold.current.timer); hold.current = null; } };
+  const holdDown = (e: PointerEvent, i: number) => {
+    if (e.button !== 0) return;
+    const el = e.currentTarget as HTMLElement, id = e.pointerId, x = e.clientX, y = e.clientY;
+    cancelHold();
+    dropped.current = false;
+    hold.current = { x, y, timer: window.setTimeout(() => { hold.current = null; dropped.current = true; begin(el, id, y, i); }, HOLD_MS) };
+  };
+  const holdMove = (e: PointerEvent) => {
+    if (hold.current && Math.hypot(e.clientX - hold.current.x, e.clientY - hold.current.y) > HOLD_SLOP) cancelHold();
+    move(e);
+  };
+  const holdUp = () => { cancelHold(); up(); };
   const move = (e: PointerEvent) => {
     if (!drag) return;
     // Row positions were measured in page terms at the start; if the page scrolls mid-drag, follow it.
@@ -83,7 +121,7 @@ export function QueueList({ books, queue, sortable = true, numbered = false }: {
   };
 
   return (
-    <ol className={`list shelf${drag ? ' dragging' : ''}${numbered ? ' numbered' : ''}`}>
+    <ol ref={list} className={`list shelf${drag ? ' dragging' : ''}${numbered ? ' numbered' : ''}${handles ? '' : ' hold'}`}>
       {books.map((b, i) => {
         const pos = position(i);
         return (
@@ -91,12 +129,17 @@ export function QueueList({ books, queue, sortable = true, numbered = false }: {
             className={drag?.id === b.id ? 'lifted' : ''}
             style={{ transform: `translateY(${drag?.id === b.id ? drag.dy : shift(i)}px)` }}>
             {numbered && <span className={`pos${pos < UP_NEXT ? ' on' : ''}`} aria-hidden>{pos < UP_NEXT ? pos + 1 : ''}</span>}
-            <button className="row-main" onClick={() => openBook(b.id)}>
+            <button className="row-main"
+              onClick={() => { if (dropped.current) { dropped.current = false; return; } openBook(b.id); }}
+              {...(sortable && !handles && {
+                onPointerDown: (e: PointerEvent) => holdDown(e, i), onPointerMove: holdMove, onPointerUp: holdUp, onPointerCancel: holdUp,
+                onContextMenu: (e: MouseEvent) => e.preventDefault(),
+              })}>
               <span className="title">{b.title}</span>
               {b.author && <span className="author">{b.author}</span>}
               <SetAside book={b} />
             </button>
-            {sortable && <button type="button" className="handle" aria-label={`Reorder ${b.title}`} title="Drag, or use the arrow keys, to reorder"
+            {sortable && handles && <button type="button" className="handle" aria-label={`Reorder ${b.title}`} title="Drag, or use the arrow keys, to reorder"
               onPointerDown={(e) => down(e, i)} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onKeyDown={(e) => key(e, b)}>
               <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden><path d="M3 6h12M3 9h12M3 12h12" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
             </button>}
