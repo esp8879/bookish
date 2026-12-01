@@ -64,15 +64,12 @@ export function Settings() {
       ) : <>
       <section>
         <Label>Your library link</Label>
-        <p className="small">The link is the key: no account, no password, and anyone who has it can read and change your library. Keep a copy somewhere safe.</p>
         <div className="link-box"><code>{url}</code></div>
         <button className="btn block" onClick={() => void copy()}>Copy link</button>
-        <p className="muted small">On iPhone: open it in Safari, then Share → Add to Home Screen. Installed, it works with no signal.</p>
       </section>
 
       <section>
         <Label>Export</Label>
-        <p className="muted small">Your data, in files you keep. JSON has everything and can be restored here.</p>
         <div className="btn-row">
           <button className="btn" onClick={() => void exp('json')}>JSON</button>
           <button className="btn" onClick={() => void exp('csv')}>CSV</button>
@@ -87,13 +84,11 @@ export function Settings() {
           <button className="btn block" disabled={!!busy} onClick={() => void runImport('spreadsheet')}>{busy === 'spreadsheet' ? 'Reading file…' : 'Spreadsheet (.xlsx)'}</button>
           <button className="btn block" disabled={!!busy} onClick={() => void runImport('json')}>{busy === 'json' ? 'Reading file…' : 'Restore from a JSON export'}</button>
         </div>
-        <p className="muted small">Importing the same file twice changes nothing.</p>
       </section>
 
       {/* Leaving a library is safe: nothing is deleted, and its link opens it again. */}
       <section>
         <Label>Other libraries</Label>
-        <p className="muted small">This device opens the library above. Switching doesn't delete anything: keep its link and you can come back.</p>
         {switching === 'new' ? (
           <div className="stack">
             <p className="small">Copied your link? A new library starts empty.</p>
