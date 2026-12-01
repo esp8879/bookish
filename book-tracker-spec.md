@@ -50,7 +50,7 @@ Navigation: **the island**, a paper pill floating at the bottom of every screen:
 **Stats:** a year at a time; the year heading is a dropdown, and search is an icon in the top right that opens a search field. The year's numbers on top (books finished, set aside, books per month, and pace as three columns: typical, quickest, longest, each with the days on top and the book beneath), then that year's books, newest first, with notes. Search covers every year: titles, authors and notes.
 
 **Finish flow** (the main moment of use), from a Reading book:
-done or DNF (the swipe action picks which; with an option to put a DNF back at the bottom of the queue) → write the note → "What's next?" showing Up Next, with the whole queue a tap away → start one in a single tap.
+done or DNF (picked before the sheet opens: the Reading row's swipe, or the book page's **Finished** and **Didn't finish** buttons; the sheet has no toggle; with an option to put a DNF back at the bottom of the queue) → write the note → "What's next?" showing Up Next, with the whole queue a tap away → start one in a single tap.
 
 Sheets (Finish, Add) keep Cancel and Save pinned at the top and ride above the iOS keyboard (they follow `visualViewport`), so nothing is hidden while typing.
 

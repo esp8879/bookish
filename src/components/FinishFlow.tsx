@@ -4,7 +4,7 @@ import { useUI, type Finishing } from '../ui';
 import { finishFact, queue, UP_NEXT } from '../lib/books';
 import { MONTH_NAMES, today } from '../lib/dates';
 import type { Read } from '../types';
-import { DateField, Field, Grow, Seg, Sheet } from './common';
+import { DateField, Field, Grow, Sheet } from './common';
 
 interface Before { reads: Read[]; rank: number | null }
 
@@ -21,13 +21,14 @@ function Stamp({ ended, fact }: { ended: string; fact: string }) {
   );
 }
 
-/** Finish → done or DNF (optionally back to the queue) → note → "What's next?" from Up Next, with the queue a tap away. */
+/** Finished or didn't finish (picked before opening) (optionally back to the queue) → note → "What's next?" from Up Next, with the queue a tap away. */
 export function FinishFlow({ bookId, readId, status: initial = 'finished' }: Finishing) {
   const { byId, books, endRead, startReading, enqueue, update } = useStore();
   const { setFinishing, toast, setLedgerTick } = useUI();
   const book = byId.get(bookId);
   const read = book?.reads.find((r) => r.id === readId);
-  const [status, setStatus] = useState<'finished' | 'dnf'>(initial);
+  // Chosen before the sheet opens (the book page's two buttons, or the Reading row's swipe), so there's no toggle here.
+  const status = initial;
   const [ended, setEnded] = useState<string>(today());
   const [note, setNote] = useState(read?.note ?? '');
   const [step, setStep] = useState<'end' | 'next'>('end');
@@ -90,7 +91,6 @@ export function FinishFlow({ bookId, readId, status: initial = 'finished' }: Fin
 
   return (
     <Sheet title={book.title} onClose={close} action={<button className="btn primary small" onClick={save}>{status === 'finished' ? 'Mark finished' : 'Stop reading'}</button>}>
-      <Seg options={[{ value: 'finished', label: 'Finished' }, { value: 'dnf', label: "Didn't finish" }]} value={status} onChange={setStatus} />
       <DateField label={status === 'finished' ? 'Finished on' : 'Stopped on'} value={ended} onChange={(v) => setEnded(v ?? today())} />
       {status === 'dnf' && (
         <label className="check">

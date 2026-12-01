@@ -117,7 +117,9 @@ export function BookPage({ id }: { id: string }) {
       </ScreenHeader>
 
       <div className="book-actions">
-        {now && <button className="btn primary" onClick={() => setFinishing({ bookId: book.id, readId: now.id })}>Finish</button>}
+        {/* The same two endings as the Reading row's swipe, so not finishing is one tap, not a detour through Finish. */}
+        {now && <button className="btn primary" onClick={() => setFinishing({ bookId: book.id, readId: now.id, status: 'finished' })}>Finished</button>}
+        {now && <button className="btn" onClick={() => setFinishing({ bookId: book.id, readId: now.id, status: 'dnf' })}>Didn't finish</button>}
         {!now && <button className={`btn${queued ? ' primary' : ''}`} onClick={() => undoable(`Started ${book.title}`, () => store.startReading(book.id))}>
           {queued || !last ? 'Start reading' : last.status === 'dnf' ? 'Try again now' : 'Read again'}
         </button>}
