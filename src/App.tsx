@@ -66,10 +66,10 @@ function UpdatePrompt() {
   useEffect(() => { const on = () => setReady(true); window.addEventListener('books:update', on); return () => window.removeEventListener('books:update', on); }, []);
   if (!ready) return null;
   return (
-    <div className="update-scrim" role="dialog" aria-label="Update Available">
+    <div className="update-scrim" role="dialog" aria-label="A new version is available">
       <div className="update-card">
-        <h2>Update Available</h2>
-        <button className="btn primary block" disabled={updating} onClick={() => { setUpdating(true); void applyUpdate(); }}>{updating ? 'Loading…' : 'Load Update'}</button>
+        <h2>A new version is available</h2>
+        <button className="btn primary block" disabled={updating} onClick={() => { setUpdating(true); void applyUpdate(); }}>{updating ? 'Updating…' : 'Update now'}</button>
       </div>
     </div>
   );
