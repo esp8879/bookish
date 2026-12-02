@@ -73,15 +73,14 @@ Sheets (Finish, Add) keep Cancel and Save pinned at the top and ride above the i
 
 ## Look and feel
 
-A reading room at night: library-esque in type and structure, not in textures. No wood, grain or leather. No emoji.
+Modern editorial dark theme: warm obsidian, bone ink, and botanical emerald; literary in type and structure, never in textures. No wood, grain or leather. No emoji.
 
 - **One theme, dark only** (no light theme, no system switch):
-  - Paper is library-table green `#13201A`, ink `#E5ECE5`, muted `#8DA095`, rules `#2A3D33`.
-  - Accent is **brass** `#CFAA62`: the wordmark's dot, primary actions, links, the finish stamp, the month bars.
-- **Buttons:** top-bar buttons are plain brass text, as in iOS (‹ Home, Edit, Done, + Add book); actions in the page are 8px rounded rectangles; the island and its chip stay pills.
+  - Paper is warm obsidian `#0E0F0E`, elevated surface `#161816`, ink `#F2EFE9`, muted `#96948D`, rules `rgba(242, 239, 233, 0.085)`.
+  - Accent is **botanical emerald** `#4EBA87`: the wordmark's dot, Reading card spines, primary actions, links, the Ink Bloom finish mark, and month bars.
+- **Buttons:** top-bar buttons are plain emerald text, as in iOS (`‹ Home`, `Edit`, `Done`, `+ Add book`); actions in the page are 10px rounded rectangles; the island and its chip stay pills with frosted glass.
 - **Type:**
-  - A bookish serif (Literata or Newsreader, self-hosted for offline) for titles and notes.
-  - A quiet sans for UI.
-  - Small-caps, letter-spaced section labels, like card-catalog drawers.
-  - Tabular numerals for dates.
-- Hairline rules between rows instead of cards and shadows, generous margins. It should feel like reading, not a dashboard.
+  - An expressive editorial serif (`Fraunces`, self-hosted for offline) for titles, notes, highlights and hero stats.
+  - `JetBrains Mono` (self-hosted) for uppercase section labels, ledger lines, queue indices and tabular dates.
+  - A quiet sans for UI controls.
+- Hybrid hierarchy: elevated spine cards for active Reading books, highlight pull-quotes, grouped Settings panels and the monthly Stats chart, paired with clean hairline lists for Queue and History. It should feel like reading, not a dashboard.

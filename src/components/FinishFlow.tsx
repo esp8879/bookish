@@ -11,11 +11,18 @@ interface Before { reads: Read[]; rank: number | null }
 /** "24 Oct 2026", set in small caps on the stamp; a year-only date stays a year. */
 const stampDate = (d: string) => (d.length === 10 ? `${+d.slice(8, 10)} ${MONTH_NAMES[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}` : d);
 
-/** The finish moment: a library date stamp pressed on the sheet, and the one line that's true of this finish. */
-function Stamp({ ended, fact }: { ended: string; fact: string }) {
+/** The finish moment: a quiet botanical ink bloom above the book's title, date, and one true fact. */
+function InkBloom({ title, ended, fact }: { title: string; ended: string; fact: string }) {
   return (
-    <div className="finish-moment">
-      <div className="stamp" aria-label={`Finished ${stampDate(ended)}`}><span>Finished</span><span className="stamp-date">{stampDate(ended)}</span></div>
+    <div className="finish-moment" aria-label={`Finished ${title} on ${stampDate(ended)}`}>
+      <div className="bloom-mark" aria-hidden>
+        <span className="bloom-ring" />
+        <span className="bloom-core" />
+      </div>
+      <div className="bloom-head">
+        <div className="bloom-title">{title}</div>
+        <div className="bloom-date">Finished · {stampDate(ended)}</div>
+      </div>
       {fact && <p className="finish-fact">{fact}</p>}
     </div>
   );
@@ -71,9 +78,9 @@ export function FinishFlow({ bookId, readId, status: initial = 'finished' }: Fin
 
   if (step === 'next') {
     const list = all ? q : q.slice(0, UP_NEXT);
-    const stamp = status === 'finished' ? <Stamp ended={ended || today()} fact={fact} /> : undefined;
+    const bloom = status === 'finished' ? <InkBloom title={book.title} ended={ended || today()} fact={fact} /> : undefined;
     return (
-      <Sheet title={q.length ? "What's next?" : done} onClose={dismiss} closeButton={false} lead={stamp} showTitle={q.length > 0}>
+      <Sheet title={q.length ? "What's next?" : done} onClose={dismiss} closeButton={false} lead={bloom} showTitle={q.length > 0}>
         {q.length > 0 && <ul className="list next-list">
           {list.map((b, i) => (
             <li key={b.id}>

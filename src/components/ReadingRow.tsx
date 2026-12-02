@@ -45,7 +45,7 @@ export function ReadingRow({ book, read, open, setOpen }: { book: Book; read: Re
       </div>}
       {/* Mouse and trackpad: the same three actions appear on hover (and keyboard focus), since swiping isn't a pointer gesture. */}
       <div className="hover-actions">
-        <button className="btn small" onClick={() => setFinishing({ bookId: book.id, readId: read.id, status: 'finished' })}>Finished</button>
+        <button className="btn small primary" onClick={() => setFinishing({ bookId: book.id, readId: read.id, status: 'finished' })}>Finished</button>
         <button className="btn small" onClick={() => setFinishing({ bookId: book.id, readId: read.id, status: 'dnf' })}>Didn't finish</button>
         <button className="btn small" onClick={() => openBook(book.id, { edit: true })}>Edit</button>
       </div>

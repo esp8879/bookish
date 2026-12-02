@@ -111,7 +111,7 @@ export function BookPage({ id }: { id: string }) {
         <div className="book-head">
           <h1 className="book-title">{book.title}</h1>
           {book.author && <div className="book-author">{book.author}</div>}
-          {queued && <div className="book-pos">{pos < UP_NEXT ? `Up Next · #${pos + 1}` : `#${pos + 1} in the queue`}</div>}
+          {queued && <div className="book-pos">{pos < UP_NEXT ? `Up Next · #${String(pos + 1).padStart(2, '0')}` : `#${String(pos + 1).padStart(2, '0')} in the queue`}</div>}
         </div>
       )}
       </ScreenHeader>

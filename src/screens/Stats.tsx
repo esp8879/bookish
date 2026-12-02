@@ -5,12 +5,20 @@ import { history, matchesSearch, years, yearStats, type HistoryItem } from '../l
 import { fmtRange, MONTH_NAMES, yearOf } from '../lib/dates';
 import { Label, ScreenHeader, SearchIcon } from '../components/common';
 
-/** Finished books per month: one series, so no legend; a month's number shows only when it's tapped or hovered. */
+/** Finished books per month: one series, framed in an editorial card; hovering or tapping highlights the month readout. */
 function MonthBars({ counts }: { counts: number[] }) {
   const [tip, setTip] = useState<number | null>(null);
   const max = Math.max(1, ...counts);
   return (
-    <figure className="bars" aria-label="Books finished per month">
+    <figure className="bars stats-card" aria-label="Books finished per month">
+      <div className="bars-head">
+        <span className="bars-head-title">By month</span>
+        {tip != null && (
+          <span className="bars-head-tip">
+            {MONTH_NAMES[tip]} · {counts[tip]} {counts[tip] === 1 ? 'book' : 'books'}
+          </span>
+        )}
+      </div>
       <div className="bars-plot" onPointerLeave={() => setTip(null)}>
         {counts.map((c, i) => (
           <button key={i} className={`bar-slot${tip === i ? ' on' : ''}`} aria-label={`${MONTH_NAMES[i]}: ${c} ${c === 1 ? 'book' : 'books'}`}
@@ -20,7 +28,7 @@ function MonthBars({ counts }: { counts: number[] }) {
           </button>
         ))}
       </div>
-      <div className="bars-axis" aria-hidden>{MONTH_NAMES.map((m) => <span key={m}>{m[0]}</span>)}</div>
+      <div className="bars-axis" aria-hidden>{MONTH_NAMES.map((m, i) => <span key={m} className={tip === i ? 'on' : ''}>{m[0]}</span>)}</div>
     </figure>
   );
 }
@@ -99,13 +107,12 @@ export function Stats() {
       {q.trim() ? <SearchResults items={found} q={q} /> : <>
 
       <section className="tally">
-        <div><span className="tally-n">{s.finished.length}</span><span className="tally-l">{s.finished.length === 1 ? 'book finished' : 'books finished'}</span></div>
-        {s.dnf.length > 0 && <div><span className="tally-n small">{s.dnf.length}</span><span className="tally-l">didn't finish</span></div>}
+        <div className="tally-item"><span className="tally-n">{s.finished.length}</span><span className="tally-l">{s.finished.length === 1 ? 'book finished' : 'books finished'}</span></div>
+        {s.dnf.length > 0 && <div className="tally-item"><span className="tally-n small">{s.dnf.length}</span><span className="tally-l">didn't finish</span></div>}
       </section>
 
       {dated && (
         <section>
-          <Label>By month</Label>
           <MonthBars counts={s.perMonth} />
           {s.undatedFinished > 0 && <p className="muted small">{s.undatedFinished} more without a finish date.</p>}
         </section>

@@ -101,7 +101,9 @@ function Welcome({ onCreate }: { onCreate: () => void }) {
   const [bad, setBad] = useState(false);
   return (
     <main className="welcome">
+      <span className="welcome-kicker">Personal reading log</span>
       <h1><Wordmark size="big" /></h1>
+      <div className="welcome-rule" aria-hidden />
       <p className="lede">A reading log that belongs to you. What you read, what you thought, what's next.</p>
       <p className="muted small">No account. Your library lives at a private link; keep it safe and it opens on any device.</p>
       <div className="stack">

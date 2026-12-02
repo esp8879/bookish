@@ -124,11 +124,12 @@ export function QueueList({ books, queue, sortable = true, numbered = false, han
     <ol ref={list} className={`list shelf${drag ? ' dragging' : ''}${numbered ? ' numbered' : ''}${handles ? '' : ' hold'}`}>
       {books.map((b, i) => {
         const pos = position(i);
+        const isCutoff = numbered && books.length > UP_NEXT && pos === UP_NEXT - 1;
         return (
           <li key={b.id} ref={(el) => { rows.current[i] = el; }}
-            className={drag?.id === b.id ? 'lifted' : ''}
+            className={`${drag?.id === b.id ? 'lifted' : ''}${isCutoff ? ' cutoff' : ''}`.trim()}
             style={{ transform: `translateY(${drag?.id === b.id ? drag.dy : shift(i)}px)` }}>
-            {numbered && <span className={`pos${pos < UP_NEXT ? ' on' : ''}`} aria-hidden>{pos < UP_NEXT ? pos + 1 : ''}</span>}
+            {numbered && <span className={`pos${pos < UP_NEXT ? ' on' : ''}`} aria-hidden>{String(pos + 1).padStart(2, '0')}</span>}
             <button className="row-main"
               onClick={() => { if (dropped.current) { dropped.current = false; return; } openBook(b.id); }}
               {...(sortable && !handles && {
@@ -141,7 +142,7 @@ export function QueueList({ books, queue, sortable = true, numbered = false, han
             </button>
             {sortable && handles && <button type="button" className="handle" aria-label={`Reorder ${b.title}`} title="Drag, or use the arrow keys, to reorder"
               onPointerDown={(e) => down(e, i)} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onKeyDown={(e) => key(e, b)}>
-              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden><path d="M3 6h12M3 9h12M3 12h12" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
+              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden><path d="M4 6.75h10M4 11.25h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
             </button>}
           </li>
         );

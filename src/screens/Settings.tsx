@@ -57,79 +57,98 @@ export function Settings() {
       {store.demo ? (
         <section>
           <Label>This is a demo</Label>
-          <p className="small">Everything here is sample data, kept in this browser tab only. Nothing you change is saved, and it resets when you leave.</p>
-          <button className="btn primary block" onClick={startNewLibrary}>Start your own library</button>
-          <p className="muted small">It starts empty, with its own private link. No account needed.</p>
+          <div className="panel">
+            <p className="small">Everything here is sample data, kept in this browser tab only. Nothing you change is saved, and it resets when you leave.</p>
+            <button className="btn primary block" onClick={startNewLibrary}>Start your own library</button>
+            <p className="muted small">It starts empty, with its own private link. No account needed.</p>
+          </div>
         </section>
       ) : <>
       <section>
         <Label>Your library link</Label>
-        <div className="link-box"><code>{url}</code></div>
-        <button className="btn block" onClick={() => void copy()}>Copy link</button>
+        <div className="panel">
+          <div className="link-box"><code>{url}</code></div>
+          <button className="btn block" onClick={() => void copy()}>Copy link</button>
+        </div>
       </section>
 
       <section>
         <Label>Export</Label>
-        <div className="btn-row">
-          <button className="btn" onClick={() => void exp('json')}>JSON</button>
-          <button className="btn" onClick={() => void exp('csv')}>CSV</button>
-          <button className="btn" onClick={() => void exp('md')}>Markdown</button>
+        <div className="export-bar">
+          <button onClick={() => void exp('json')}>JSON</button>
+          <button onClick={() => void exp('csv')}>CSV</button>
+          <button onClick={() => void exp('md')}>Markdown</button>
         </div>
       </section>
 
       <section>
         <Label>Import</Label>
-        <div className="stack">
-          <button className="btn block" disabled={!!busy} onClick={() => void runImport('clippings')}>{busy === 'clippings' ? 'Reading file…' : 'Kindle highlights (My Clippings.txt)'}</button>
-          <button className="btn block" disabled={!!busy} onClick={() => void runImport('spreadsheet')}>{busy === 'spreadsheet' ? 'Reading file…' : 'Spreadsheet (.xlsx)'}</button>
-          <button className="btn block" disabled={!!busy} onClick={() => void runImport('json')}>{busy === 'json' ? 'Reading file…' : 'Restore from a JSON export'}</button>
+        <div className="group">
+          <button className="group-row" disabled={!!busy} onClick={() => void runImport('clippings')}>
+            <span>{busy === 'clippings' ? 'Reading file…' : 'Kindle highlights'}</span>
+            <span className="group-tag">TXT</span>
+          </button>
+          <button className="group-row" disabled={!!busy} onClick={() => void runImport('spreadsheet')}>
+            <span>{busy === 'spreadsheet' ? 'Reading file…' : 'Spreadsheet'}</span>
+            <span className="group-tag">XLSX</span>
+          </button>
+          <button className="group-row" disabled={!!busy} onClick={() => void runImport('json')}>
+            <span>{busy === 'json' ? 'Reading file…' : 'Restore from export'}</span>
+            <span className="group-tag">JSON</span>
+          </button>
         </div>
       </section>
 
       {/* Leaving a library is safe: nothing is deleted, and its link opens it again. */}
       <section>
         <Label>Other libraries</Label>
-        {switching === 'new' ? (
-          <div className="stack">
-            <p className="small">Copied your link? A new library starts empty.</p>
-            <div className="btn-row">
-              <button className="btn" onClick={() => setSwitching(null)}>Cancel</button>
-              <button className="btn primary" onClick={startNewLibrary}>Start new library</button>
+        <div className="panel">
+          {switching === 'new' ? (
+            <div className="stack">
+              <p className="small">Copied your link? A new library starts empty.</p>
+              <div className="btn-row">
+                <button className="btn" onClick={() => setSwitching(null)}>Cancel</button>
+                <button className="btn primary" onClick={startNewLibrary}>Start new library</button>
+              </div>
             </div>
-          </div>
-        ) : switching === 'open' ? (
-          <div className="stack">
-            <input type="text" inputMode="url" placeholder="https://…/l/…" aria-label="Library link" value={link} onChange={(e) => { setLink(e.target.value); setBadLink(false); }} autoFocus />
-            {badLink && <p className="red small">That doesn't look like a library link.</p>}
-            <div className="btn-row">
-              <button className="btn" onClick={() => { setSwitching(null); setLink(''); }}>Cancel</button>
-              <button className="btn primary" disabled={!link.trim()} onClick={() => { if (!openLibrary(link)) setBadLink(true); }}>Open</button>
+          ) : switching === 'open' ? (
+            <div className="stack">
+              <input type="text" inputMode="url" placeholder="https://…/l/…" aria-label="Library link" value={link} onChange={(e) => { setLink(e.target.value); setBadLink(false); }} autoFocus />
+              {badLink && <p className="red small">That doesn't look like a library link.</p>}
+              <div className="btn-row">
+                <button className="btn" onClick={() => { setSwitching(null); setLink(''); }}>Cancel</button>
+                <button className="btn primary" disabled={!link.trim()} onClick={() => { if (!openLibrary(link)) setBadLink(true); }}>Open</button>
+              </div>
             </div>
-          </div>
-        ) : (
-          <div className="btn-row">
-            <button className="btn" onClick={() => setSwitching('open')}>Open another</button>
-            <button className="btn" onClick={() => setSwitching('new')}>Start a new one</button>
-          </div>
-        )}
-        <a className="btn link small demo-link" href={DEMO_PATH}>Look around the demo</a>
+          ) : (
+            <div className="btn-row">
+              <button className="btn" onClick={() => setSwitching('open')}>Open another</button>
+              <button className="btn" onClick={() => setSwitching('new')}>Start a new one</button>
+            </div>
+          )}
+          <a className="btn link small demo-link" href={DEMO_PATH}>Look around the demo →</a>
+        </div>
       </section>
       </>}
 
       <section>
         <Label>About</Label>
-        <Wordmark size="small" />
-        <p className="muted small">{store.books.length} books · {store.demo ? 'demo, not saved' : store.online ? (store.pending ? 'syncing' : 'synced') : 'offline'} · build {__BUILD__}</p>
+        <div className="about-panel">
+          <Wordmark size="small" />
+          <p className="about-meta">{store.books.length} books · {store.demo ? 'demo, not saved' : store.online ? (store.pending ? 'syncing' : 'synced') : 'offline'} · {__BUILD__}</p>
+        </div>
       </section>
 
       {!store.demo && <section>
         <Label>Delete library</Label>
-        <p className="muted small">Permanently deletes every book, note and highlight, on every device. Export first. Type <strong>delete</strong> to confirm.</p>
-        <div className="btn-row">
-          <input type="text" value={confirmDelete} onChange={(e) => setConfirmDelete(e.target.value)} placeholder="delete" autoCapitalize="none" />
-          <button className="btn danger" disabled={confirmDelete.trim().toLowerCase() !== 'delete' || !store.online || !!busy} onClick={() => { setBusy('delete'); void store.deleteLibrary(); }}>{busy === 'delete' ? 'Deleting…' : 'Delete'}</button>
+        <div className="panel danger-panel">
+          <p className="muted small">Permanently deletes every book, note and highlight, on every device. Export first. Type <strong>delete</strong> to confirm.</p>
+          <div className="btn-row">
+            <input type="text" value={confirmDelete} onChange={(e) => setConfirmDelete(e.target.value)} placeholder="delete" autoCapitalize="none" />
+            <button className="btn danger" disabled={confirmDelete.trim().toLowerCase() !== 'delete' || !store.online || !!busy} onClick={() => { setBusy('delete'); void store.deleteLibrary(); }}>{busy === 'delete' ? 'Deleting…' : 'Delete'}</button>
+          </div>
+          {!store.online && <p className="muted small">Needs a connection.</p>}
         </div>
-        {!store.online && <p className="muted small">Needs a connection.</p>}
       </section>}
 
       {importing && <ImportConfirm state={importing} onClose={() => setImporting(null)} />}

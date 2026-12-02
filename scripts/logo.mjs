@@ -1,18 +1,18 @@
-// Renders the README logo (a dictionary entry for book·ish) in Literata, light and dark, at 2x.
+// Renders the README logo (a dictionary entry for book·ish) in Fraunces, light and dark, at 2x.
 // Run from the repo root:  npm i --no-save playwright-core && node scripts/logo.mjs
 import { chromium } from 'playwright-core';
 import { readFileSync } from 'node:fs';
 
 const font = (f) => `data:font/woff2;base64,${readFileSync(`public/fonts/${f}`).toString('base64')}`;
 const themes = {
-  // GitHub shows the README on white or near-black; the app itself is dark only. Brass, darkened for the light page.
-  light: { ink: '#1F2A25', muted: '#5F6E66', green: '#8A6A2A', rule: '#D5DCD7' },
-  dark: { ink: '#E5ECE5', muted: '#8DA095', green: '#CFAA62', rule: '#2A3D33' },
+  // GitHub shows the README on white or near-black; the app itself is dark only.
+  light: { ink: '#141514', muted: '#5F625E', green: '#247A53', rule: '#D8DCD8' },
+  dark: { ink: '#F2EFE9', muted: '#96948D', green: '#4EBA87', rule: '#262826' },
 };
 
 const html = (t) => `<!doctype html><html><head><style>
-  @font-face { font-family: L; font-weight: 200 900; src: url(${font('literata.woff2')}) format('woff2'); }
-  @font-face { font-family: L; font-style: italic; font-weight: 200 900; src: url(${font('literata-italic.woff2')}) format('woff2'); }
+  @font-face { font-family: L; font-weight: 200 900; src: url(${font('fraunces.woff2')}) format('woff2'); }
+  @font-face { font-family: L; font-style: italic; font-weight: 200 900; src: url(${font('fraunces-italic.woff2')}) format('woff2'); }
   html, body { margin: 0; background: transparent; }
   #logo { display: inline-block; padding: 8px 4px 10px; font-family: L, Georgia, serif; color: ${t.ink}; }
   .head { display: flex; align-items: baseline; gap: 22px; }

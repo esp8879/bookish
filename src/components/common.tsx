@@ -63,7 +63,7 @@ export function Sheet({ title, onClose, children, action, closeButton = true, le
  * one action on the right and a soft fade beneath it once content is passing under. On the screens the island opens,
  * the title sits in that row; the book page, a step deeper, has back on the left (named for where it goes) and its title below.
  */
-export function ScreenHeader({ back, action, children }: { back?: { label: string; onClick: () => void }; action?: ReactNode; children: ReactNode }) {
+export function ScreenHeader({ back, action, sub, children }: { back?: { label: string; onClick: () => void }; action?: ReactNode; sub?: ReactNode; children: ReactNode }) {
   const nav = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -75,17 +75,27 @@ export function ScreenHeader({ back, action, children }: { back?: { label: strin
     target.addEventListener('scroll', check, { passive: true });
     return () => target.removeEventListener('scroll', check);
   }, []);
+  const hasSub = !back && sub != null;
   return (
     <header className="screen-head">
-      <div className="screen-nav-space" aria-hidden />
-      <div ref={nav} className={`screen-nav${scrolled ? ' scrolled' : ''}`}>
-        {back ? (
-          <button className="nav-back" onClick={back.onClick}>
-            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            {back.label}
-          </button>
-        ) : <div className="screen-nav-title">{children}</div>}
-        {action}
+      <div className={`screen-nav-space${hasSub ? ' has-sub' : ''}`} aria-hidden />
+      <div ref={nav} className={`screen-nav${hasSub ? ' has-sub' : ''}${scrolled ? ' scrolled' : ''}`}>
+        {hasSub ? (
+          <>
+            <div className="screen-nav-row"><div className="screen-nav-title">{children}</div>{action}</div>
+            <div className="screen-nav-sub">{sub}</div>
+          </>
+        ) : (
+          <>
+            {back ? (
+              <button className="nav-back" onClick={back.onClick}>
+                <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                {back.label}
+              </button>
+            ) : <div className="screen-nav-title">{children}</div>}
+            {action}
+          </>
+        )}
       </div>
       {back && <div className="screen-title">{children}</div>}
     </header>
@@ -107,18 +117,18 @@ export const SearchIcon = () => (
   <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M12.6 12.6L17 17" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
 );
 
-/** The island's icons: one line weight and grid, drawn like the search icon so they read as one set. */
+/** The island's icons: one uniform line weight (1.65) and 24-unit grid so all four read as one crisp set. */
 const IslandIcon = ({ children }: { children: ReactNode }) => (
-  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{children}</svg>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{children}</svg>
 );
-/** A house. */
-export const HomeIcon = () => <IslandIcon><path d="M4 10.5L12 4l8 6.5" /><path d="M6.5 9v10.5h11V9" /><path d="M10 19.5V15h4v4.5" /></IslandIcon>;
-/** A numbered list: the queue is an order, first to last. */
-export const QueueIcon = () => <IslandIcon><path d="M11 6.5h9M11 12h9M11 17.5h9" /><path d="M4.5 5l1.5-1v5" /><path d="M4.25 14.25a1.6 1.6 0 0 1 3.1.5c0 .9-.8 1.4-1.5 2.1L4.25 18.5h3.25" /></IslandIcon>;
-/** Three bars, like the months on the Stats screen. */
-export const StatsIcon = () => <IslandIcon><path d="M3.5 20.5h17" /><path d="M7 17V11M12 17V4.5M17 17V8" strokeWidth="2.4" /></IslandIcon>;
+/** A clean architectural house. */
+export const HomeIcon = () => <IslandIcon><path d="M3.75 10.5L12 3.75l8.25 6.75" /><path d="M6 9v10.5a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9" /><path d="M10 20.5v-5.75a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5.75" /></IslandIcon>;
+/** An ordered list: crisp markers and lines for the reading queue. */
+export const QueueIcon = () => <IslandIcon><circle cx="5" cy="6.5" r="1.15" fill="currentColor" stroke="none" /><circle cx="5" cy="12" r="1.15" fill="currentColor" stroke="none" /><circle cx="5" cy="17.5" r="1.15" fill="currentColor" stroke="none" /><path d="M9.5 6.5h10.5M9.5 12h10.5M9.5 17.5h7.5" /></IslandIcon>;
+/** Three bars on a baseline, matching the monthly chart on Stats. */
+export const StatsIcon = () => <IslandIcon><path d="M3.5 20h17" /><rect x="5.5" y="11.5" width="3" height="8.5" rx="1" /><rect x="10.5" y="4.5" width="3" height="15.5" rx="1" /><rect x="15.5" y="8.5" width="3" height="11.5" rx="1" /></IslandIcon>;
 /** Two sliders. */
-export const SettingsIcon = () => <IslandIcon><path d="M4 6.5h8.25M16.75 6.5H20M4 17.5h3.25M11.75 17.5H20" /><circle cx="14.5" cy="6.5" r="2.25" /><circle cx="9.5" cy="17.5" r="2.25" /></IslandIcon>;
+export const SettingsIcon = () => <IslandIcon><path d="M4 7.5h8.25M16.75 7.5H20M4 16.5h3.25M11.75 16.5H20" /><circle cx="14.5" cy="7.5" r="2.25" /><circle cx="9.5" cy="16.5" r="2.25" /></IslandIcon>;
 
 /** Section label in the card-catalog style: small caps with a hairline running to the edge. */
 export function Label({ children, right }: { children: ReactNode; right?: ReactNode }) {

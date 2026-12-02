@@ -23,20 +23,18 @@ export function Queue() {
 
   return (
     <main className="screen drawer">
-      <ScreenHeader action={searching
-        ? <button className="nav-btn" onClick={() => { setSearching(false); setQ(''); }}>Done</button>
-        : <div className="nav-actions">
-            {list.length > 8 && <button className="icon-btn" aria-label="Search the queue" title="Search the queue" onClick={() => setSearching(true)}><SearchIcon /></button>}
-            <button className="nav-btn primary" onClick={() => setAdding(true)}><PlusIcon />Add book</button>
-          </div>}>
+      <ScreenHeader
+        sub={!searching && list.length > 0 ? <><span className="ledger-n">{list.length}</span> {list.length === 1 ? 'book' : 'books'}</> : undefined}
+        action={searching
+          ? <button className="nav-btn" onClick={() => { setSearching(false); setQ(''); }}>Done</button>
+          : <div className="nav-actions">
+              {list.length > 8 && <button className="icon-btn" aria-label="Search the queue" title="Search the queue" onClick={() => setSearching(true)}><SearchIcon /></button>}
+              <button className="nav-btn primary" onClick={() => setAdding(true)}><PlusIcon />Add book</button>
+            </div>}>
         {searching ? (
           <input type="search" className="search" placeholder="Titles, authors" aria-label="Search the queue" value={q} onChange={(e) => setQ(e.target.value)} autoFocus />
         ) : (
-          /* The count is the first thing to go when the row is tight: it wraps out of sight rather than growing the bar. */
-          <div className="nav-title-fit">
-            <h1 className="wordmark">Queue</h1>
-            {list.length > 0 && <span className="screen-sub">{list.length} {list.length === 1 ? 'book' : 'books'}</span>}
-          </div>
+          <h1 className="wordmark">Queue</h1>
         )}
       </ScreenHeader>
       {list.length ? (

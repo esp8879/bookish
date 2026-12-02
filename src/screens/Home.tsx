@@ -52,7 +52,7 @@ export function Home() {
         <section>
           <Label>Reading</Label>
           {/* With two books in progress each title gets one line, so the screen still fits without scrolling. */}
-          <ul className={`list${reading.length > 1 ? ' two' : ''}`}>
+          <ul className={`list reading-list${reading.length > 1 ? ' two' : ''}`}>
             {reading.map(({ book, read }) => (
               <ReadingRow key={read.id} book={book} read={read} open={swiped === read.id} setOpen={(v) => setSwiped(v ? read.id : null)} />
             ))}
@@ -63,7 +63,7 @@ export function Home() {
       {loaded && !empty && (
         <section>
           <Label>Up Next</Label>
-          {q.length ? <QueueList books={q.slice(0, UP_NEXT)} queue={q} handles={false} /> : <p className="muted small pad">The queue is empty. Add books on the Queue screen.</p>}
+          {q.length ? <QueueList books={q.slice(0, UP_NEXT)} queue={q} handles={false} numbered /> : <p className="muted small pad">The queue is empty. Add books on the Queue screen.</p>}
         </section>
       )}
 
