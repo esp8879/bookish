@@ -23,8 +23,10 @@ function MonthBars({ counts }: { counts: number[] }) {
         {counts.map((c, i) => (
           <button key={i} className={`bar-slot${tip === i ? ' on' : ''}`} aria-label={`${MONTH_NAMES[i]}: ${c} ${c === 1 ? 'book' : 'books'}`}
             onPointerEnter={() => setTip(i)} onClick={() => setTip(tip === i ? null : i)}>
-            {tip === i && <span className="bar-value">{c}</span>}
-            {c > 0 && <span className="bar" style={{ height: `${(c / max) * 100}%` }} />}
+            <span className={`bar-wrap${c > 0 ? ' has-bar' : ''}`} style={{ height: c > 0 ? `${(c / max) * 100}%` : '0px' }}>
+              {tip === i && <span className="bar-value">{c}</span>}
+              {c > 0 && <span className="bar" />}
+            </span>
           </button>
         ))}
       </div>
