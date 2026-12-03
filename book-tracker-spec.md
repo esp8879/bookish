@@ -73,11 +73,11 @@ Sheets (Finish, Add) keep Cancel and Save pinned at the top and ride above the i
 
 ## Look and feel
 
-Modern editorial dark theme: warm obsidian, bone ink, and botanical emerald; literary in type and structure, never in textures. No wood, grain or leather. No emoji.
+Modern editorial dark theme: soft warm charcoal, bone ink, and botanical emerald; literary in type and structure, never in textures. No wood, grain or leather. No emoji.
 
 - **One theme, dark only** (no light theme, no system switch):
-  - Paper is warm obsidian `#0E0F0E`, elevated surface `#161816`, ink `#F2EFE9`, muted `#96948D`, rules `rgba(242, 239, 233, 0.085)`.
-  - Accent is **botanical emerald** `#4EBA87`: the wordmark's dot, Reading card spines, primary actions, links, the Ink Bloom finish mark, and month bars.
+  - Paper is soft warm charcoal `#1A1C1A`, elevated surface `#232623`, ink `#F4F1EB`, muted `#A8A59E`, rules `rgba(244, 241, 235, 0.10)`.
+  - Accent is **botanical emerald** `#54C48F`: the wordmark's dot, Reading card spines, primary actions, links, the Ink Bloom finish mark, and month bars.
 - **Buttons:** top-bar buttons are plain emerald text, as in iOS (`‹ Home`, `Edit`, `Done`, `+ Add book`); actions in the page are 10px rounded rectangles; the island and its chip stay pills with frosted glass.
 - **Type:**
   - An expressive editorial serif (`Fraunces`, self-hosted for offline) for titles, notes, highlights and hero stats.

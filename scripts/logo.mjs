@@ -7,7 +7,7 @@ const font = (f) => `data:font/woff2;base64,${readFileSync(`public/fonts/${f}`).
 const themes = {
   // GitHub shows the README on white or near-black; the app itself is dark only.
   light: { ink: '#141514', muted: '#5F625E', green: '#247A53', rule: '#D8DCD8' },
-  dark: { ink: '#F2EFE9', muted: '#96948D', green: '#4EBA87', rule: '#262826' },
+  dark: { ink: '#F4F1EB', muted: '#A8A59E', green: '#54C48F', rule: '#2E312E' },
 };
 
 const html = (t) => `<!doctype html><html><head><style>
