@@ -944,7 +944,6 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 
 /* --- wide screens (Mac, iPad) ------------------------------------------- */
 @media (min-width: 700px) {
-  :root { --top-pad: 44px; }
   .sheet {
     top: 12vh; bottom: auto; max-height: 76vh;
     border: 1px solid var(--rule-strong); border-radius: 18px;
